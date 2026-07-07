@@ -1,0 +1,146 @@
+<view class="page categories-page">
+  <view class="toolbar">
+    <view class="toolbar-btns">
+      <view class="btn btn-primary" hover-class="btn--press" onTap="onShowAdd">新增细分类</view>
+      <view
+        class="btn btn-secondary {{refreshing ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onReload"
+      >
+        <view a:if="{{refreshing}}" class="btn-spinner"></view>
+        <text>{{refreshing ? '刷新中' : '刷新'}}</text>
+      </view>
+    </view>
+    <input
+      class="search-input"
+      placeholder="搜索名称 / code"
+      value="{{filterKeyword}}"
+      confirm-type="search"
+      onInput="onFilterInput"
+      onConfirm="onFilterConfirm"
+    />
+    <view a:if="{{filterKeyword}}" class="search-hint">
+      共 {{displayList.length}} 条结果
+    </view>
+  </view>
+
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{loadError}}" class="state-box">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{loadError}}</text>
+    <view class="btn btn-secondary btn-sm state-btn" hover-class="btn--press" onTap="onReload">重新加载</view>
+  </view>
+
+  <view a:elif="{{list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">📋</text>
+    <text class="state-text">暂无细分类，点击上方按钮新增</text>
+  </view>
+
+  <view a:elif="{{displayList.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">🔍</text>
+    <text class="state-text">未找到「{{filterKeyword}}」相关分类</text>
+  </view>
+
+  <view a:else class="list-panel">
+    <view class="cat-item" a:for="{{displayList}}" a:for-item="item" key="{{item.id}}">
+      <view class="cat-item-head">
+        <view class="cat-item-title-wrap">
+          <text class="cat-name">{{item.name}}</text>
+          <text class="major-tag major-tag--{{item.majorClassCode}}">{{item.majorClassName}}</text>
+        </view>
+        <switch
+          class="cat-switch"
+          checked="{{item.is_active}}"
+          disabled="{{togglingId === item.id}}"
+          data-id="{{item.id}}"
+          onChange="onToggleActive"
+        />
+      </view>
+
+      <view class="cat-meta">ID {{item.id}} · {{item.code}}</view>
+
+      <view class="cat-tip-row">
+        <text class="cat-tip-label">投放提示</text>
+        <text class="cat-tip-text">{{item.disposal_tip || '暂无投放提示'}}</text>
+      </view>
+
+      <view class="cat-actions">
+        <view
+          class="action-btn action-btn--edit"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          onTap="onEdit"
+        >
+          编辑
+        </view>
+        <view
+          class="action-btn action-btn--delete"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          onTap="onDelete"
+        >
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view a:if="{{showForm}}" class="modal-mask" onTap="onCancelForm">
+    <view class="modal-panel" catchTap="onModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">{{editId ? '编辑细分类' : '新增细分类'}}</text>
+        <text class="modal-close" onTap="onCancelForm">×</text>
+      </view>
+
+      <view class="form-row">
+        <text class="label">所属大类</text>
+        <picker mode="selector" range="{{majorNames}}" value="{{majorIndex}}" onChange="onMajorPick">
+          <view class="picker-val">{{majorNames[majorIndex] || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="label">名称</text>
+        <input value="{{form.name}}" data-field="name" onInput="onFormInput" placeholder="细分类名称" />
+      </view>
+      <view class="form-row">
+        <text class="label">编码 code</text>
+        <input value="{{form.code}}" data-field="code" onInput="onFormInput" placeholder="如 test_fine_cat" />
+      </view>
+      <view class="form-row">
+        <text class="label">说明</text>
+        <input
+          value="{{form.description}}"
+          data-field="description"
+          onInput="onFormInput"
+          placeholder="description"
+        />
+      </view>
+      <view class="form-row">
+        <text class="label">投放提示</text>
+        <input
+          value="{{form.disposal_tip}}"
+          data-field="disposal_tip"
+          onInput="onFormInput"
+          placeholder="disposal_tip"
+        />
+      </view>
+      <view class="form-row switch-row">
+        <text class="label">启用</text>
+        <switch checked="{{form.is_active}}" onChange="onActiveChange" />
+      </view>
+
+      <view class="form-actions">
+        <view class="btn btn-primary btn-sm" hover-class="btn--press" onTap="onSubmit">
+          <text>{{submitting ? '保存中…' : '保存'}}</text>
+        </view>
+        <view class="btn btn-secondary btn-sm" hover-class="btn--press" onTap="onCancelForm">取消</view>
+      </view>
+    </view>
+  </view>
+</view>

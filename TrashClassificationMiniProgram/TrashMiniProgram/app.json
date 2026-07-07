@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/user/home/home",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/user/search/search",
+    "pages/user/records/records",
+    "pages/user/profile/profile",
+    "pages/recognize/index/index",
+    "pages/recognize/result/result",
+    "pages/category/detail/detail",
+    "pages/record/detail/detail",
+    "pages/admin/hub/hub",
+    "pages/admin/categories/categories",
+    "pages/admin/major-classes/major-classes",
+    "pages/admin/samples/samples",
+    "pages/admin/samples/detail/detail",
+    "pages/admin/models/models",
+    "pages/admin/models/detail/detail",
+    "pages/admin/stats/stats",
+    "pages/admin/stats/confusion/confusion"
+  ],
+  "window": {
+    "defaultTitle": "智能垃圾分类",
+    "titleBarColor": "#1677FF",
+    "backgroundColor": "#F5F7FA",
+    "barButtonTheme": "light"
+  }
+}

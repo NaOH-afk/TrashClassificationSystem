@@ -1,0 +1,107 @@
+<view class="page sample-detail-page">
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{error}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{error}}</text>
+  </view>
+
+  <block a:else>
+    <!-- 基础信息 -->
+    <view class="info-card">
+      <view a:if="{{previewLoading}}" class="preview-wrap preview-wrap--state">
+        <view class="page-spinner"></view>
+        <text class="preview-state-text">加载图片…</text>
+      </view>
+      <view a:elif="{{detail.previewUrl}}" class="preview-wrap">
+        <image
+          class="preview-img"
+          src="{{detail.previewUrl || detail.fallbackPreviewUrl || ''}}"
+          mode="aspectFit"
+          onError="onPreviewImageError"
+        />
+      </view>
+      <view a:elif="{{previewError}}" class="preview-wrap preview-wrap--state">
+        <text class="preview-state-text">{{previewError}}</text>
+      </view>
+
+      <view class="path-section">
+        <text class="section-label">文件路径</text>
+        <view class="path-row">
+          <text a:if="{{detail.pathPrefix}}" class="path-prefix">{{detail.pathPrefix}}</text>
+          <text class="path-short">{{detail.pathShort || detail.file_path || '暂无路径'}}</text>
+        </view>
+      </view>
+
+      <view class="meta-list">
+        <view class="meta-row">
+          <text class="meta-label">样本 ID</text>
+          <text class="meta-value">{{detail.id}}</text>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">来源</text>
+          <view class="meta-value-row">
+            <view a:if="{{detail.source}}" class="source-icon">
+              <view class="source-icon-dot"></view>
+            </view>
+            <text class="meta-value">{{detail.source || '暂无来源信息'}}</text>
+          </view>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">数据集划分</text>
+          <text a:if="{{detail.split}}" class="split-tag split-tag--{{detail.splitCode}}">{{detail.split}}</text>
+          <text a:else class="meta-value meta-value--muted">未设置</text>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">创建时间</text>
+          <text class="meta-value">{{detail.timeText || detail.created_at || '暂无时间信息'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 修改表单 -->
+    <view class="form-card">
+      <view class="form-title">修改标签 / 划分</view>
+
+      <view class="form-row">
+        <text class="label">细分类</text>
+        <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" onChange="onCategoryPick">
+          <view class="picker-val">{{categoryNames[categoryIndex] || '请选择细分类'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="label">数据集划分</text>
+        <picker mode="selector" range="{{splitLabels}}" value="{{splitIndex}}" onChange="onSplitPick">
+          <view class="picker-val">{{splitLabels[splitIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="label">质量分</text>
+        <input
+          type="digit"
+          value="{{form.quality_score}}"
+          data-field="quality_score"
+          onInput="onFormInput"
+          placeholder="0 ~ 1，留空表示不设置"
+        />
+        <text class="field-hint">取值范围 0 ~ 1</text>
+      </view>
+
+      <view
+        class="btn-submit {{saving ? 'btn-submit--loading' : ''}}"
+        hover-class="btn-submit--press"
+        onTap="onSave"
+      >
+        <view a:if="{{saving}}" class="btn-spinner"></view>
+        <text>{{saving ? '保存中…' : '保存修改'}}</text>
+      </view>
+    </view>
+
+    <view class="btn-delete" hover-class="btn-delete--press" onTap="onDelete">删除样本</view>
+  </block>
+</view>

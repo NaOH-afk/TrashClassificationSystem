@@ -1,0 +1,296 @@
+/* AI 分析弹窗与结果卡片（统计页、模型页共用） */
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 32rpx;
+  background: rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.modal-panel {
+  width: 100%;
+  max-height: 82vh;
+  padding: 28rpx 28rpx 32rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.modal-close {
+  font-size: 44rpx;
+  line-height: 1;
+  color: #bbb;
+  padding: 0 8rpx;
+}
+
+.ai-toolbar-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.btn-ai {
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  box-shadow: 0 6rpx 16rpx rgba(91, 33, 182, 0.28);
+}
+
+.ai-status {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.ai-status--ok {
+  color: #52c41a;
+}
+
+.ai-status--err {
+  color: #ff4d4f;
+}
+
+.ai-modal-panel {
+  max-height: 82vh;
+}
+
+.ai-modal-body {
+  max-height: 68vh;
+  padding: 0 28rpx 28rpx;
+}
+
+.ai-model-switch {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.ai-model-chip {
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  color: #666;
+  background: #f5f7fa;
+  border-radius: 32rpx;
+  border: 2rpx solid #eef0f3;
+}
+
+.ai-model-chip--active {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  border-color: transparent;
+}
+
+.ai-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 24rpx;
+}
+
+.ai-loading-text {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.ai-loading-hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #aaa;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ai-cancel-btn {
+  margin-top: 24rpx;
+  padding: 14rpx 40rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #f5f7fa;
+  border-radius: 32rpx;
+  border: 2rpx solid #e8e8e8;
+}
+
+.ai-meta {
+  margin-bottom: 16rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.ai-section {
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.ai-section-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.ai-section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.ai-level {
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  border-radius: 8rpx;
+}
+
+.ai-level--high {
+  color: #389e0d;
+  background: #f6ffed;
+}
+
+.ai-level--mid {
+  color: #d48806;
+  background: #fffbe6;
+}
+
+.ai-level--low {
+  color: #cf1322;
+  background: #fff1f0;
+}
+
+.ai-score {
+  font-size: 24rpx;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.ai-summary {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.ai-reason {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.45;
+}
+
+.ai-block-title {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.ai-item-row {
+  margin-bottom: 12rpx;
+  padding: 14rpx;
+  background: #fff;
+  border-radius: 10rpx;
+}
+
+.ai-item-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.ai-item-detail {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.45;
+}
+
+.ai-bullet {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.5;
+}
+
+.ai-bullet--rec {
+  color: #1677ff;
+}
+
+.ai-empty {
+  padding: 32rpx;
+  font-size: 26rpx;
+  color: #999;
+  text-align: center;
+}
+
+.action-btn--ai {
+  color: #5b21b6;
+  background: #f3e8ff;
+  border: 2rpx solid #e9d5ff;
+}
+
+.compare-form-row {
+  margin-bottom: 16rpx;
+}
+
+.compare-form-row .label {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.compare-picker {
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+}
+
+.compare-modal-body {
+  padding: 0 8rpx 8rpx;
+}
+
+.compare-modal-body .btn-ai {
+  margin-top: 8rpx;
+}

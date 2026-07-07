@@ -1,0 +1,30 @@
+# 系统 / IDE
+.DS_Store
+.idea/
+.vscode/
+.workbuddy/
+
+# 后端 (Django)
+.env
+*.pyc
+__pycache__/
+.venv/
+db.sqlite3
+media/
+staticfiles/
+task.doc
+task_extracted.txt
+
+# 前端 (Vite)
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+
+# 小程序
+**/node_modules/
+.mini-ide/
+functions/*
+.temp/
+*bak

@@ -1,0 +1,349 @@
+.home-page {
+  padding-top: 16rpx;
+}
+
+.home-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 48rpx 36rpx 40rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #4096ff 0%, #1677ff 55%, #0958d9 100%);
+  box-shadow: 0 16rpx 40rpx rgba(22, 119, 255, 0.28);
+}
+
+.home-banner-deco {
+  position: absolute;
+  top: -40rpx;
+  right: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-banner-icon {
+  width: 80rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 44rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+}
+
+.home-banner-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.home-banner-desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+
+.knowledge-card {
+  position: relative;
+  padding: 28rpx 28rpx 24rpx;
+  margin-bottom: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  border-left: 8rpx solid #1677ff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.05);
+}
+
+.knowledge-badge {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+  color: #1677ff;
+  background: #e8f3ff;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.knowledge-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.knowledge-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.knowledge-more {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #1677ff;
+}
+
+.action-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+
+.action-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48%;
+  padding: 32rpx 24rpx 28rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action-card--press {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.action-card--loading {
+  opacity: 0.85;
+}
+
+.action-card-icon {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-card-icon--camera {
+  background: linear-gradient(135deg, #e8f3ff 0%, #d6e8ff 100%);
+}
+
+.action-card-icon--album {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+}
+
+.action-card-title {
+  display: block;
+  width: 100%;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.action-card-desc {
+  display: block;
+  width: 100%;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #888;
+  line-height: 1.4;
+}
+
+.action-card-loading {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+}
+
+.loading-spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid #e8ecf0;
+  border-top-color: #1677ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 简约线框：相机 */
+.icon-camera {
+  position: relative;
+  width: 40rpx;
+  height: 32rpx;
+  border: 3rpx solid #1677ff;
+  border-radius: 6rpx;
+  box-sizing: border-box;
+}
+
+.icon-camera-top {
+  position: absolute;
+  top: -10rpx;
+  left: 50%;
+  width: 16rpx;
+  height: 8rpx;
+  margin-left: -8rpx;
+  border: 3rpx solid #1677ff;
+  border-bottom: none;
+  border-radius: 4rpx 4rpx 0 0;
+  box-sizing: border-box;
+}
+
+.icon-camera-lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: -7rpx;
+  margin-left: -7rpx;
+  border: 3rpx solid #1677ff;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* 简约线框：相册 */
+.icon-album {
+  position: relative;
+  width: 36rpx;
+  height: 32rpx;
+  border: 3rpx solid #52c41a;
+  border-radius: 4rpx;
+  box-sizing: border-box;
+}
+
+.icon-album-dot {
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #52c41a;
+}
+
+.icon-album-hill {
+  position: absolute;
+  bottom: 4rpx;
+  left: 4rpx;
+  right: 4rpx;
+  height: 10rpx;
+  border-bottom: 3rpx solid #52c41a;
+  border-radius: 0 0 4rpx 4rpx;
+}
+
+.recent-panel {
+  padding: 8rpx 0 16rpx;
+  margin-bottom: 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.recent-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 32rpx;
+}
+
+.recent-empty-icon {
+  font-size: 56rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.6;
+}
+
+.recent-empty-text {
+  font-size: 26rpx;
+  color: #999;
+  text-align: center;
+}
+
+.recent-empty-btn {
+  margin-top: 24rpx;
+  padding: 12rpx 40rpx;
+  font-size: 26rpx;
+  color: #1677ff;
+  background: #e8f3ff;
+  border-radius: 32rpx;
+}
+
+.recent-loading {
+  padding: 48rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.recent-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.recent-item:last-of-type {
+  border-bottom: none;
+}
+
+.recent-thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.recent-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.recent-body .major-tag {
+  margin-top: 8rpx;
+}
+
+.recent-time {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #aaa;
+}
+
+.recent-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+}
+
+.recent-more {
+  padding: 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #1677ff;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.dev-hint {
+  padding: 16rpx 20rpx;
+  font-size: 22rpx;
+  color: #996600;
+  background: #fff8e6;
+  border-radius: 12rpx;
+  line-height: 1.5;
+}

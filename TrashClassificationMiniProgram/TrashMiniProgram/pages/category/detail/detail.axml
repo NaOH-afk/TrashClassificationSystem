@@ -1,0 +1,39 @@
+<view class="page detail-page">
+  <view a:if="{{error}}" class="state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text">{{error}}</text>
+  </view>
+
+  <block a:else>
+    <view class="detail-card">
+      <view class="detail-head">
+        <view class="detail-title">{{name}}</view>
+        <text
+          a:if="{{majorClassName}}"
+          class="major-tag major-tag--{{majorClassCode}}"
+        >{{majorClassName}}</text>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-label">说明</view>
+        <view a:if="{{hasDescription}}" class="section-body">{{description}}</view>
+        <view a:else class="section-empty">暂无说明信息</view>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-label">投放提示</view>
+        <view a:if="{{hasDisposalTip}}" class="section-body">{{disposalTip}}</view>
+        <view a:else class="section-empty">暂无投放提示</view>
+      </view>
+    </view>
+
+    <view
+      a:if="{{majorClassName}}"
+      class="action-btn"
+      hover-class="action-btn--press"
+      onTap="onMoreSameCategory"
+    >
+      查看同类别其他垃圾
+    </view>
+  </block>
+</view>

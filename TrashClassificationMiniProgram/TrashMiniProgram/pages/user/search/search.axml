@@ -1,0 +1,84 @@
+<view class="page page-tab search-page">
+  <!-- 一体化搜索栏 -->
+  <view class="search-card">
+    <view class="search-row">
+      <view class="search-icon-wrap">
+        <view class="search-icon-circle"></view>
+        <view class="search-icon-handle"></view>
+      </view>
+      <input
+        class="search-input"
+        placeholder="输入垃圾名称关键词"
+        value="{{keyword}}"
+        onInput="onKeywordInput"
+        onConfirm="onSearch"
+      />
+      <view
+        class="search-btn {{searching ? 'search-btn--loading' : ''}}"
+        onTap="onSearchTap"
+      >
+        <view a:if="{{searching}}" class="btn-spinner"></view>
+        <text>{{searching ? '搜索中' : '搜索'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="filter-bar" a:if="{{(searchMode ? searchList.length : allCategories.length) > 0}}">
+    <view
+      class="filter-chip {{filterCode === item.code ? 'filter-chip--active' : ''}}"
+      a:for="{{majorFilters}}"
+      key="code"
+      data-code="{{item.code}}"
+      onTap="onFilterTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 列表区域 -->
+  <view class="list-panel">
+    <view class="list-header">
+      <text class="list-title">{{listTitle}}</text>
+      <text a:if="{{displayList.length > 0}}" class="list-count">共 {{displayList.length}} 项</text>
+    </view>
+
+    <view a:if="{{loading || searching}}" class="state-box">
+      <view class="page-spinner"></view>
+      <text class="state-text">{{searching ? '正在搜索…' : '加载中…'}}</text>
+    </view>
+
+    <view a:elif="{{loadError}}" class="state-box">
+      <text class="state-emoji">⚠️</text>
+      <text class="state-text">{{loadError}}</text>
+      <view class="state-btn" onTap="onRetry">重新加载</view>
+    </view>
+
+    <view a:elif="{{displayList.length === 0}}" class="state-box">
+      <text class="state-emoji">{{searchMode ? '🔍' : '📋'}}</text>
+      <text class="state-text">{{emptyHint}}</text>
+    </view>
+
+    <block a:else>
+      <view
+        class="category-item"
+        a:for="{{displayList}}"
+        key="id"
+        data-id="{{item.id}}"
+        hover-class="category-item--press"
+        onTap="onCategoryTap"
+      >
+        <view class="category-body">
+          <view class="category-name">{{item.name}}</view>
+          <view class="major-tag major-tag--{{item.majorClassCode}}">{{item.majorClassName}}</view>
+        </view>
+        <text class="category-arrow">›</text>
+      </view>
+      <view a:if="{{loadingMore}}" class="list-footer">
+        <view class="btn-spinner btn-spinner--sm"></view>
+        <text>加载更多…</text>
+      </view>
+    </block>
+  </view>
+</view>
+<app-tab-bar selected="{{1}}" />

@@ -1,0 +1,7 @@
+{
+  "defaultTitle": "查询",
+  "pullRefresh": true,
+  "usingComponents": {
+    "app-tab-bar": "/components/app-tab-bar/index"
+  }
+}

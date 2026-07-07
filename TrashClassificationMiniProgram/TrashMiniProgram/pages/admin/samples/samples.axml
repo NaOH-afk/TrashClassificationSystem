@@ -1,0 +1,310 @@
+<view class="page samples-page">
+  <view class="stats-card" a:if="{{stats}}">
+    <view class="stats-title">数据集统计</view>
+
+    <view class="stat-metrics">
+      <view class="stat-metric">
+        <view class="stat-value-row">
+          <text class="stat-num {{stats.categoriesWarn ? 'stat-num--warn' : ''}}">{{stats.categoryCount}}</text>
+          <text class="stat-slash">/</text>
+          <text class="stat-req">{{stats.minCategories}}</text>
+        </view>
+        <text class="stat-label">细分类数</text>
+        <text class="stat-status {{stats.categoriesMet ? 'stat-status--ok' : 'stat-status--warn'}}">
+          {{stats.categoriesMet ? '已达标' : '未达标'}}
+        </text>
+      </view>
+      <view class="stat-metric">
+        <view class="stat-value-row">
+          <text class="stat-num {{stats.samplesWarn ? 'stat-num--warn' : ''}}">{{stats.sampleTotal}}</text>
+          <text class="stat-slash">/</text>
+          <text class="stat-req">{{stats.minSamples}}</text>
+        </view>
+        <text class="stat-label">样本总数</text>
+        <text class="stat-status {{stats.samplesMet ? 'stat-status--ok' : 'stat-status--warn'}}">
+          {{stats.samplesMet ? '已达标' : '未达标'}}
+        </text>
+      </view>
+    </view>
+
+    <view class="split-tags">
+      <text class="split-tag split-tag--train">train {{stats.splitTrain}}</text>
+      <text class="split-tag split-tag--val">val {{stats.splitVal}}</text>
+      <text class="split-tag split-tag--test">test {{stats.splitTest}}</text>
+      <text a:if="{{stats.backflowTotal > 0}}" class="split-tag split-tag--backflow">
+        回流 {{stats.backflowTotal}}
+      </text>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view
+      class="filter-chip {{sourceFilter === 'all' ? 'filter-chip--active' : ''}}"
+      data-filter="all"
+      onTap="onSourceFilterChange"
+    >
+      全部样本
+    </view>
+    <view
+      class="filter-chip {{sourceFilter === 'backflow' ? 'filter-chip--active' : ''}}"
+      data-filter="backflow"
+      onTap="onSourceFilterChange"
+    >
+      修正回流
+    </view>
+    <view
+      a:if="{{sourceFilter === 'backflow'}}"
+      class="filter-export {{exporting ? 'filter-export--loading' : ''}}"
+      hover-class="filter-export--press"
+      onTap="onExportBackflow"
+    >
+      <view a:if="{{exporting}}" class="btn-spinner btn-spinner--dark"></view>
+      <text>{{exporting ? '导出中…' : '导出压缩包'}}</text>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <view class="toolbar-main">
+      <view
+        class="btn btn-primary"
+        hover-class="btn--press"
+        onTap="onToggleImport"
+      >
+        {{showImport ? '收起' : '添加样本'}}
+      </view>
+      <view
+        class="btn btn-secondary {{refreshing ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onReload"
+      >
+        <view a:if="{{refreshing}}" class="btn-spinner"></view>
+        <text>{{refreshing ? '刷新中' : '刷新'}}</text>
+      </view>
+    </view>
+    <view a:if="{{list.length > 0}}" class="toolbar-select">
+      <block a:if="{{selectMode}}">
+        <view class="toolbar-btn" hover-class="toolbar-btn--press" onTap="onSelectAll">全选</view>
+        <view
+          class="toolbar-btn {{exporting ? 'toolbar-btn--disabled' : ''}}"
+          hover-class="toolbar-btn--press"
+          onTap="onExportSelected"
+        >导出({{selectedIds.length}})</view>
+        <view
+          class="toolbar-btn toolbar-btn--danger {{bulkDeleting ? 'toolbar-btn--disabled' : ''}}"
+          hover-class="toolbar-btn--press"
+          onTap="onBulkDelete"
+        >删除({{selectedIds.length}})</view>
+        <view class="toolbar-btn" hover-class="toolbar-btn--press" onTap="onCancelSelect">取消</view>
+      </block>
+      <view
+        a:else
+        class="toolbar-btn"
+        hover-class="toolbar-btn--press"
+        onTap="onEnterSelectMode"
+      >
+        批量选择
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加样本弹窗 -->
+  <view a:if="{{showImport}}" class="modal-mask" onTap="onCloseImport">
+    <view class="modal-panel" catchTap="onModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">添加样本</text>
+        <text class="modal-close" onTap="onCloseImport">×</text>
+      </view>
+
+      <view class="import-tabs">
+        <view
+          class="import-tab {{importTab === 'form' ? 'import-tab--active' : ''}}"
+          data-tab="form"
+          onTap="onSwitchImportTab"
+        >
+          表单添加
+        </view>
+        <view
+          class="import-tab {{importTab === 'json' ? 'import-tab--active' : ''}}"
+          data-tab="json"
+          onTap="onSwitchImportTab"
+        >
+          JSON 高级
+        </view>
+      </view>
+
+      <block a:if="{{importTab === 'form'}}">
+        <view class="form-row">
+          <text class="label">文件路径</text>
+          <input
+            value="{{quickForm.file_path}}"
+            data-field="file_path"
+            onInput="onQuickFormInput"
+            placeholder="如 dataset/train/plastic/001.jpg"
+          />
+          <text class="field-hint">填写服务器上的相对路径，需与数据集目录一致</text>
+        </view>
+        <view class="form-row">
+          <text class="label">细分类</text>
+          <picker
+            mode="selector"
+            range="{{categoryNames}}"
+            value="{{categoryIndex}}"
+            onChange="onCategoryPick"
+          >
+            <view class="picker-val">{{categoryNames[categoryIndex] || '请选择细分类'}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <text class="label">数据集划分</text>
+          <picker mode="selector" range="{{splitLabels}}" value="{{splitIndex}}" onChange="onSplitPick">
+            <view class="picker-val">{{splitLabels[splitIndex]}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <text class="label">数据来源（选填）</text>
+          <input
+            value="{{quickForm.source}}"
+            data-field="source"
+            onInput="onQuickFormInput"
+            placeholder="如 TrashNet"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">质量分（选填）</text>
+          <input
+            type="digit"
+            value="{{quickForm.quality_score}}"
+            data-field="quality_score"
+            onInput="onQuickFormInput"
+            placeholder="0 ~ 1，如 0.95"
+          />
+        </view>
+
+        <view class="queue-actions">
+          <view class="btn btn-secondary btn-sm" hover-class="btn--press" onTap="onAddToQueue">
+            加入待导入列表
+          </view>
+        </view>
+
+        <view a:if="{{importQueue.length > 0}}" class="queue-panel">
+          <view class="queue-title">待导入（{{importQueue.length}} 条）</view>
+          <view class="queue-item" a:for="{{importQueue}}" a:for-item="item" key="{{item._key}}">
+            <view class="queue-body">
+              <text class="queue-path">{{item.file_path}}</text>
+              <text class="queue-meta">{{item.categoryLabel}} · {{item.split}}</text>
+            </view>
+            <text
+              class="queue-remove"
+              data-key="{{item._key}}"
+              catchTap="onRemoveFromQueue"
+            >
+              移除
+            </text>
+          </view>
+          <view
+            class="btn btn-primary btn-submit {{importing ? 'btn--loading' : ''}}"
+            hover-class="btn--press"
+            onTap="onImportQueue"
+          >
+            <view a:if="{{importing}}" class="btn-spinner"></view>
+            <text>{{importing ? '导入中…' : importSubmitLabel}}</text>
+          </view>
+        </view>
+      </block>
+
+      <block a:else>
+        <view class="import-tip">适合批量迁移：粘贴完整 JSON，需包含 samples 数组</view>
+        <textarea
+          class="import-textarea"
+          maxlength="20000"
+          placeholder="粘贴导入 JSON"
+          value="{{importJson}}"
+          onInput="onImportInput"
+        />
+        <view class="import-actions">
+          <view class="btn btn-secondary btn-sm" hover-class="btn--press" onTap="onFillExample">填入示例</view>
+          <view
+            class="btn btn-primary btn-sm {{importing ? 'btn--loading' : ''}}"
+            hover-class="btn--press"
+            onTap="onImportJson"
+          >
+            <view a:if="{{importing}}" class="btn-spinner"></view>
+            <text>{{importing ? '导入中…' : '提交导入'}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="list-header">
+    <text class="list-title">样本列表</text>
+  </view>
+
+  <view a:if="{{loading && list.length === 0}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{loadError && list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{loadError}}</text>
+    <view class="btn btn-secondary btn-sm" hover-class="btn--press" onTap="onReload">重新加载</view>
+  </view>
+
+  <view a:elif="{{list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">📂</text>
+    <text class="state-text">{{sourceFilter === 'backflow' ? '暂无修正回流样本' : '暂无样本，可通过上方批量导入添加'}}</text>
+  </view>
+
+  <view a:else class="list-panel">
+    <view
+      class="sample-item {{selectMode && item.isSelected ? 'sample-item--selected' : ''}}"
+      a:for="{{list}}"
+      a:for-item="item"
+      key="{{item.id}}"
+    >
+      <view
+        a:if="{{selectMode}}"
+        class="sample-select {{item.isSelected ? 'sample-select--on' : ''}}"
+        catchTap="onToggleSelect"
+        data-id="{{item.id}}"
+      ></view>
+      <view class="sample-body" data-id="{{item.id}}" onTap="onItemTap">
+        <view class="path-row">
+          <text a:if="{{item.pathPrefix}}" class="path-prefix">{{item.pathPrefix}}</text>
+          <text class="path-short">{{item.pathShort}}</text>
+        </view>
+        <view class="sample-category">{{item.categoryLabel}}</view>
+        <view class="sample-footer">
+          <text class="split-tag split-tag--{{item.splitCode}}">{{item.split}}</text>
+          <text a:if="{{item.isBackflow}}" class="backflow-tag">回流</text>
+          <text class="sample-meta">{{item.source || '未知来源'}} · 质量 {{item.quality_score || '-'}}</text>
+        </view>
+      </view>
+      <view a:if="{{!selectMode}}" class="sample-actions">
+        <view
+          class="action-btn action-btn--edit"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          catchTap="onEditLabel"
+        >
+          改标签
+        </view>
+        <view
+          class="action-btn action-btn--delete"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          catchTap="onDelete"
+        >
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view a:if="{{loadingMore}}" class="list-footer">
+    <view class="btn-spinner btn-spinner--dark"></view>
+    <text>加载更多…</text>
+  </view>
+  <view a:elif="{{!hasMore && list.length > 0}}" class="list-footer list-footer--end">— 已加载全部 —</view>
+</view>

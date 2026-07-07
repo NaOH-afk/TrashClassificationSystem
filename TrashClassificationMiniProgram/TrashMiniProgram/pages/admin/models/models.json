@@ -1,0 +1,6 @@
+{
+  "defaultTitle": "模型管理",
+  "usingComponents": {
+    "ai-insight-body": "/components/ai-insight-body/index"
+  }
+}

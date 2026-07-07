@@ -1,0 +1,50 @@
+/**
+ * 后端接口路径（与 前后端接口.txt 对齐）
+ */
+module.exports = {
+  health: '/api/v1/health/',
+  auth: {
+    register: '/api/v1/auth/register/',
+    login: '/api/v1/auth/login/',
+    refresh: '/api/v1/auth/refresh/',
+    me: '/api/v1/auth/me/',
+  },
+  user: {
+    recognize: '/api/v1/recognize/',
+    categories: '/api/v1/categories/',
+    categoriesSearch: '/api/v1/categories/search/',
+    records: '/api/v1/records/',
+    recordDetail: (id) => `/api/v1/records/${id}/`,
+    recordCorrect: (id) => `/api/v1/records/${id}/correct/`,
+    recordsBulkDelete: '/api/v1/records/bulk-delete/',
+  },
+  admin: {
+    categories: '/api/v1/admin/categories/',
+    categoryDetail: (id) => `/api/v1/admin/categories/${id}/`,
+    majorClasses: '/api/v1/admin/major-classes/',
+    majorClassDetail: (id) => `/api/v1/admin/major-classes/${id}/`,
+    samples: '/api/v1/admin/samples/',
+    samplesImport: '/api/v1/admin/samples/import/',
+    samplesBulkDelete: '/api/v1/admin/samples/bulk-delete/',
+    samplesExport: '/api/v1/admin/samples/export/',
+    sampleImage: '/api/v1/admin/samples/image/',
+    samplesStats: '/api/v1/admin/samples/stats/',
+    sampleDetail: (id) => `/api/v1/admin/samples/${id}/`,
+    models: '/api/v1/admin/models/',
+    modelDetail: (id) => `/api/v1/admin/models/${id}/`,
+    modelActivate: (id) => `/api/v1/admin/models/${id}/activate/`,
+    modelEvaluation: (id) => `/api/v1/admin/models/${id}/evaluation/`,
+    aiStatus: '/api/v1/admin/ai/status/',
+    aiAnalysisModels: '/api/v1/admin/ai/analysis-models/',
+    aiAnalysisModelsSwitch: '/api/v1/admin/ai/analysis-models/switch/',
+    aiModelInsights: '/api/v1/admin/ai/model-insights/',
+  },
+  stats: {
+    classDistribution: '/api/v1/stats/class-distribution/',
+    recognitionTrend: '/api/v1/stats/recognition-trend/',
+    modelAccuracy: '/api/v1/stats/model-accuracy/',
+    confusionMatrix: '/api/v1/stats/confusion-matrix/',
+    topClasses: '/api/v1/stats/top-classes/',
+    aiInsights: '/api/v1/stats/ai-insights/',
+  },
+};

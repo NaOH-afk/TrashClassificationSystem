@@ -1,0 +1,28 @@
+services:
+  inference-real:
+    build:
+      context: ./inference_service
+    container_name: trash-inference-real
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  inference-stub:
+    build:
+      context: ./inference_stub
+    container_name: trash-inference-stub
+    ports:
+      - "8002:8002"
+    environment:
+      STUB_FINE_CLASS_CODE: cardboard
+      STUB_FINE_CLASS_NAME: 纸箱
+      STUB_CONFIDENCE: "0.99"
+    restart: unless-stopped
+
+  inference-v2:
+    build:
+      context: ./inference_service_v2
+    container_name: trash-inference-v2
+    ports:
+      - "8003:8003"
+    restart: unless-stopped

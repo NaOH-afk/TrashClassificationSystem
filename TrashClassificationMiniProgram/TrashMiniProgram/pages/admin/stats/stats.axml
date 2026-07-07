@@ -1,0 +1,249 @@
+<view class="page stats-page">
+  <view class="toolbar">
+    <view
+      class="btn btn-primary {{refreshing ? 'btn--loading' : ''}}"
+      hover-class="btn--press"
+      onTap="onReload"
+    >
+      <view a:if="{{refreshing}}" class="btn-spinner"></view>
+      <text>{{refreshing ? '刷新中' : '刷新数据'}}</text>
+    </view>
+    <view class="ai-toolbar-row">
+      <view
+        class="btn btn-ai {{aiLoading ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onOpenAiInsights"
+      >
+        <text>{{aiLoading ? '分析中…' : 'AI 解读'}}</text>
+      </view>
+      <text class="ai-status {{aiStatusOk ? 'ai-status--ok' : 'ai-status--err'}}">{{aiStatusText}}</text>
+    </view>
+  </view>
+
+  <view a:if="{{loading && !loaded}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载统计数据…</text>
+  </view>
+
+  <view a:elif="{{loadError}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{loadError}}</text>
+    <view class="btn btn-secondary btn-sm state-btn" hover-class="btn--press" onTap="onReload">重新加载</view>
+  </view>
+
+  <block a:else>
+    <!-- 识别大类分布 -->
+    <view class="stat-card">
+      <view class="card-title">识别大类分布</view>
+      <view a:if="{{distribution.length === 0}}" class="empty-tip">暂无分布数据</view>
+      <view a:else class="dist-list">
+        <view class="dist-row" a:for="{{distribution}}" a:for-item="item" key="{{item.name}}">
+          <view class="dist-head">
+            <text class="dist-name">{{item.name}}</text>
+            <text class="dist-count">{{item.count}} 次</text>
+          </view>
+          <view class="dist-track">
+            <view
+              class="dist-fill dist-fill--{{item.majorClassCode}}"
+              style="width: {{item.barWidth}}"
+            ></view>
+          </view>
+          <text class="dist-pct">{{item.pct}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 识别趋势 -->
+    <view class="stat-card">
+      <view class="card-title">识别趋势（按日）</view>
+      <view a:if="{{trendDailyReady}}" class="trend-range-bar">
+        <view
+          class="filter-chip {{trendRange === '7' ? 'filter-chip--active' : ''}}"
+          data-range="7"
+          hover-class="filter-chip--press"
+          onTap="onTrendRangeTap"
+        >7天趋势</view>
+        <view
+          class="filter-chip {{trendRange === '30' ? 'filter-chip--active' : ''}}"
+          data-range="30"
+          hover-class="filter-chip--press"
+          onTap="onTrendRangeTap"
+        >30天趋势</view>
+        <view
+          class="filter-chip {{trendRange === 'all' ? 'filter-chip--active' : ''}}"
+          data-range="all"
+          hover-class="filter-chip--press"
+          onTap="onTrendRangeTap"
+        >全部</view>
+      </view>
+      <text a:if="{{trendHint}}" class="trend-hint">{{trendHint}}</text>
+      <view a:if="{{!trendAllItems.length && !trendHasData}}" class="empty-tip">暂无识别趋势数据</view>
+      <view a:elif="{{!trendDailyReady}}" class="empty-tip">
+        仅有汇总数据，暂无按日明细
+      </view>
+      <view a:elif="{{trendRangeEmpty}}" class="empty-tip">所选时间范围内暂无识别记录</view>
+      <block a:elif="{{trendChartVisible}}">
+        <text class="trend-chart-tip-hint">点击数据点可查看当日识别次数</text>
+        <view class="trend-chart-wrap" onTap="onTrendChartDismissTip">
+          <canvas canvas-id="trendCanvas" id="trendCanvas" class="trend-canvas"></canvas>
+          <view
+            class="trend-point-hit {{trendTipIndex === index ? 'trend-point-hit--active' : ''}}"
+            a:for="{{trendItems}}"
+            a:for-item="item"
+            a:for-index="index"
+            key="{{item.label}}"
+            style="left: {{item.hitLeft}}%; top: {{item.hitTop}}%;"
+            data-index="{{index}}"
+            catchTap="onTrendPointTap"
+          ></view>
+          <view
+            a:if="{{trendTipIndex >= 0}}"
+            class="trend-float-tip"
+            style="left: {{trendTipLeft}}%; top: {{trendTipTop}}%;"
+          >
+            <text class="trend-float-tip-date">{{trendTipDate}}</text>
+            <text class="trend-float-tip-count">{{trendTipCount}}</text>
+          </view>
+        </view>
+        <view class="trend-labels">
+          <view class="trend-label-col" a:for="{{trendItems}}" a:for-item="item" key="{{item.label}}">
+            <text class="trend-label">{{item.labelShort}}</text>
+            <text class="trend-label-count">{{item.countText}}</text>
+          </view>
+        </view>
+        <view class="trend-total">
+          <text class="trend-total-label">{{trendTotalLabel}}</text>
+          <text class="trend-total-value">{{trendTotal}} 次</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 模型准确率 -->
+    <view class="stat-card" a:if="{{accuracy}}">
+      <view class="card-title">模型准确率</view>
+      <text class="model-name">{{accuracy.modelName}}</text>
+
+      <view class="acc-item">
+        <view class="acc-head">
+          <text class="acc-label acc-label--train">训练集</text>
+          <text class="acc-value">{{accuracy.train.text}}</text>
+        </view>
+        <view class="acc-track">
+          <view
+            class="acc-fill acc-fill--train {{accuracy.train.isZero ? 'acc-fill--zero' : ''}}"
+            style="width: {{accuracy.train.barWidth}}"
+          ></view>
+        </view>
+      </view>
+
+      <view class="acc-item">
+        <view class="acc-head">
+          <text class="acc-label acc-label--val">验证集</text>
+          <text class="acc-value">{{accuracy.val.text}}</text>
+        </view>
+        <view class="acc-track">
+          <view
+            class="acc-fill acc-fill--val {{accuracy.val.isZero ? 'acc-fill--zero' : ''}}"
+            style="width: {{accuracy.val.barWidth}}"
+          ></view>
+        </view>
+      </view>
+
+      <view class="acc-item acc-item--highlight">
+        <view class="acc-head">
+          <text class="acc-label acc-label--test">测试集</text>
+          <text class="acc-value acc-value--test">{{accuracy.test.text}}</text>
+        </view>
+        <view class="acc-track">
+          <view
+            class="acc-fill acc-fill--test {{accuracy.test.isZero ? 'acc-fill--zero' : ''}}"
+            style="width: {{accuracy.test.barWidth}}"
+          ></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Top 细分类 -->
+    <view class="stat-card">
+      <view class="card-title">Top 细分类（Top-5）</view>
+      <view a:if="{{topClasses.length === 0}}" class="empty-tip">暂无排行数据</view>
+      <view a:else class="top-list">
+        <view
+          class="top-row {{item.isLast ? 'top-row--last' : ''}}"
+          a:for="{{topClasses}}"
+          a:for-item="item"
+          key="{{item.rank}}"
+        >
+          <view class="top-left">
+            <text class="rank-badge rank-badge--{{item.rankStyle}}">{{item.rank}}</text>
+            <view class="top-info">
+              <text class="top-name">{{item.name}}</text>
+              <text a:if="{{item.majorClassName}}" class="major-tag major-tag--{{item.majorClassCode}}">
+                {{item.majorClassName}}
+              </text>
+            </view>
+          </view>
+          <text class="top-count">{{item.count}} 次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 混淆矩阵 -->
+    <view
+      class="stat-card matrix-card {{confusionHasData ? 'matrix-card--tap' : ''}}"
+      hover-class="{{confusionHasData ? 'matrix-card--press' : ''}}"
+      onTap="onConfusionTap"
+    >
+      <view class="card-title-row">
+        <text class="card-title">模型混淆矩阵</text>
+        <text a:if="{{confusionHasData}}" class="card-link">查看热力图 ›</text>
+      </view>
+      <text class="card-desc">展示模型在各类别上的预测混淆情况</text>
+      <view a:if="{{!confusionHasData}}" class="empty-tip">暂无混淆矩阵数据</view>
+      <view a:else class="matrix-preview">
+        <text class="matrix-preview-text">数据已就绪，点击查看完整热力图</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- AI 仪表盘解读 -->
+  <view a:if="{{aiModalVisible}}" class="modal-mask" onTap="onCloseAiModal">
+    <view class="modal-panel ai-modal-panel" catchTap="onAiModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">仪表盘 AI 解读</text>
+        <text class="modal-close" onTap="onCloseAiModal">×</text>
+      </view>
+
+      <view class="ai-modal-body">
+        <view a:if="{{aiIdle && !aiError}}" class="ai-model-switch">
+          <view
+            class="ai-model-chip {{item.active ? 'ai-model-chip--active' : ''}}"
+            a:for="{{aiPresets}}"
+            a:for-item="item"
+            key="{{item.id}}"
+            data-id="{{item.id}}"
+            onTap="onSwitchAiPreset"
+          >{{item.label}}</view>
+        </view>
+
+        <view
+          a:if="{{aiIdle && !aiError}}"
+          class="btn btn-ai btn-sm"
+          style="margin-bottom: 20rpx;"
+          hover-class="btn--press"
+          onTap="onRunStatsAi"
+        >开始分析</view>
+
+        <ai-insight-body
+          idle="{{aiIdle}}"
+          loading="{{aiLoading}}"
+          error="{{aiError}}"
+          view="{{aiView}}"
+          loading-hint="{{aiLoadingHint}}"
+          show-empty="{{aiShowEmpty}}"
+          onCancel="onAiCancel"
+        />
+      </view>
+    </view>
+  </view>
+</view>

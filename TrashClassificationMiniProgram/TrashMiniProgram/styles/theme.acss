@@ -1,0 +1,12 @@
+/* 顶部导航栏、底部 Tab 栏背景色（与 app.json 保持一致） */
+.theme-nav-bg {
+  background-color: #1677ff;
+}
+
+.theme-nav-text {
+  color: #ffffff;
+}
+
+.theme-nav-text-muted {
+  color: #b8d4ff;
+}

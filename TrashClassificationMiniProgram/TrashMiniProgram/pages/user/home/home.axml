@@ -1,0 +1,86 @@
+<view class="page page-tab home-page">
+  <view class="home-banner">
+    <view class="home-banner-deco"></view>
+    <view class="home-banner-icon">♻</view>
+    <view class="home-banner-title">智能垃圾分类</view>
+    <view class="home-banner-desc">拍照或上传图片，AI 帮你识别垃圾类别</view>
+  </view>
+
+  <view class="knowledge-card" onTap="onKnowledgeTap">
+    <view class="knowledge-badge">小知识</view>
+    <view class="knowledge-title">{{knowledgeTip.title}}</view>
+    <view class="knowledge-desc">{{knowledgeTip.desc}}</view>
+    <view class="knowledge-more">去查询 ›</view>
+  </view>
+
+  <view class="section-title">识别入口</view>
+  <view class="action-grid">
+    <view
+      class="action-card {{item.id === 'action-camera' ? 'action-card--camera' : 'action-card--album'}} {{loadingActionId === item.id ? 'action-card--loading' : ''}}"
+      a:for="{{actions}}"
+      key="{{item.id}}"
+      data-id="{{item.id}}"
+      hover-class="action-card--press"
+      onTap="onActionTap"
+    >
+      <view class="action-card-icon {{item.id === 'action-camera' ? 'action-card-icon--camera' : 'action-card-icon--album'}}">
+        <view a:if="{{item.id === 'action-camera'}}" class="icon-camera">
+          <view class="icon-camera-top"></view>
+          <view class="icon-camera-lens"></view>
+        </view>
+        <view a:else class="icon-album">
+          <view class="icon-album-dot"></view>
+          <view class="icon-album-hill"></view>
+        </view>
+      </view>
+      <text class="action-card-title">{{item.title}}</text>
+      <text class="action-card-desc">{{item.desc}}</text>
+      <view a:if="{{loadingActionId === item.id}}" class="action-card-loading">
+        <view class="loading-spinner"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">最近识别</view>
+  <view class="recent-panel">
+    <view a:if="{{!loggedIn}}" class="recent-empty">
+      <view class="recent-empty-icon">📋</view>
+      <text class="recent-empty-text">登录后可查看识别记录</text>
+      <view class="recent-empty-btn" onTap="onGoLogin">去登录</view>
+    </view>
+    <view a:elif="{{recentLoading}}" class="recent-loading">加载中…</view>
+    <view a:elif="{{recentList.length === 0}}" class="recent-empty">
+      <view class="recent-empty-icon">🌱</view>
+      <text class="recent-empty-text">还没有识别记录，试试拍照识别吧</text>
+      <view class="recent-empty-btn" onTap="onQuickRecognize">立即识别</view>
+    </view>
+    <block a:else>
+      <view
+        class="recent-item"
+        a:for="{{recentList}}"
+        key="id"
+        data-id="{{item.id}}"
+        onTap="onRecentTap"
+      >
+        <image
+          a:if="{{item.imageUrl}}"
+          class="recent-thumb"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+        />
+        <view class="recent-body">
+          <view class="recent-title">{{item.fineClassName || '未知类别'}}</view>
+          <view class="major-tag major-tag--{{item.majorClassCode}}">{{item.majorClassName}}</view>
+          <view class="recent-time">{{item.timeText}}</view>
+        </view>
+        <text class="recent-arrow">›</text>
+      </view>
+      <view class="recent-more" onTap="onGoRecords">查看全部历史 ›</view>
+    </block>
+  </view>
+
+  <view a:if="{{isDevMode}}" class="dev-hint">
+  <text>开发提示：识别支持 Mock；已登录时自动携带 Bearer Token</text>
+  </view>
+</view>
+<app-tab-bar selected="{{0}}" />

@@ -1,0 +1,157 @@
+<view class="page record-detail-page">
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{error}}" class="state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text">{{error}}</text>
+  </view>
+
+  <block a:else>
+    <view class="image-panel" a:if="{{imageUrl}}">
+      <image class="detail-image" src="{{imageUrl}}" mode="aspectFill" />
+    </view>
+
+    <view class="info-card">
+      <view class="result-head">
+        <text class="result-name">{{fineClassName}}</text>
+        <text a:if="{{isCorrected}}" class="corrected-badge">已人工修正</text>
+        <text
+          a:if="{{majorClassName}}"
+          class="major-tag major-tag--{{majorClassCode}}"
+        >{{majorClassName}}</text>
+      </view>
+
+      <view a:if="{{isCorrected && predictedFineClassName}}" class="predicted-note">
+        原预测：{{predictedFineClassName}}<text a:if="{{predictedMajorClassName}}">（{{predictedMajorClassName}}）</text>
+      </view>
+
+      <view class="conf-block" a:if="{{confidence}}">
+        <view class="conf-row">
+          <text class="meta-label">识别置信度</text>
+          <text class="meta-value conf-value">{{confidence}}</text>
+        </view>
+        <view class="conf-bar">
+          <view class="conf-bar-fill" style="width: {{confidenceNum}}%;"></view>
+        </view>
+      </view>
+
+      <view class="meta-list">
+        <view class="meta-row" a:if="{{sourceLabel}}">
+          <text class="meta-label">来源</text>
+          <text class="meta-value">{{sourceLabel}}</text>
+        </view>
+        <view class="meta-row" a:if="{{timeRelative || timeText}}">
+          <text class="meta-label">时间</text>
+          <text class="meta-value">{{timeRelative || timeText}}</text>
+        </view>
+        <view class="meta-row" a:if="{{inferenceMs}}">
+          <text class="meta-label">推理耗时</text>
+          <text class="meta-value">{{inferenceMs}} ms</text>
+        </view>
+        <view class="meta-row" a:if="{{modelName}}">
+          <text class="meta-label">模型</text>
+          <text class="meta-value">{{modelName}}</text>
+        </view>
+        <view class="meta-row" a:if="{{isCorrected && correctedAtText}}">
+          <text class="meta-label">修正时间</text>
+          <text class="meta-value">{{correctedAtText}}</text>
+        </view>
+        <view class="meta-row" a:if="{{isCorrected && correctedByUsername}}">
+          <text class="meta-label">修正人</text>
+          <text class="meta-value">{{correctedByUsername}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card" a:if="{{top3List.length > 0}}">
+      <view class="card-title">Top-3 预测</view>
+      <view
+        class="top-item {{item.isWinner ? 'top-item--winner' : ''}}"
+        a:for="{{top3List}}"
+        key="rank"
+      >
+        <view class="top-left">
+          <text class="top-rank">{{item.rank}}</text>
+          <view class="top-names">
+            <text class="top-name">{{item.name}}</text>
+            <text
+              a:if="{{item.majorClassName}}"
+              class="major-tag major-tag--{{item.majorClassCode}} top-tag"
+            >{{item.majorClassName}}</text>
+          </view>
+        </view>
+        <text class="top-conf">{{item.confidence}}</text>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <view
+        class="action-btn action-btn--outline"
+        hover-class="action-btn--press"
+        onTap="onOpenCorrectModal"
+      >
+        分类不对？修正
+      </view>
+      <view
+        class="action-btn action-btn--outline"
+        hover-class="action-btn--press"
+        onTap="onViewCategory"
+      >
+        查看类别详情
+      </view>
+    </view>
+
+    <view class="action-row action-row--single">
+      <view
+        class="action-btn action-btn--primary"
+        hover-class="action-btn--press"
+        onTap="onReRecognize"
+      >
+        重新识别
+      </view>
+    </view>
+
+    <view class="page-footer" a:if="{{modelName || appVersion}}">
+      <text class="footer-text" a:if="{{modelName}}">模型 {{modelName}}</text>
+      <text class="footer-text">垃圾分类助手 v{{appVersion}}</text>
+    </view>
+  </block>
+
+  <!-- 修正分类弹窗 -->
+  <view a:if="{{correctModalVisible}}" class="modal-mask" onTap="onCloseCorrectModal">
+    <view class="modal-panel" catchTap="onCorrectModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">修正分类</text>
+        <text class="modal-close" onTap="onCloseCorrectModal">×</text>
+      </view>
+      <view class="correct-tip">选择正确的垃圾类别</view>
+      <view a:if="{{correctCategoriesLoading}}" class="correct-loading">
+        <view class="page-spinner"></view>
+        <text class="state-text">加载类别…</text>
+      </view>
+      <block a:else>
+        <view class="form-row">
+          <text class="label">细分类</text>
+          <picker
+            mode="selector"
+            range="{{correctCategoryNames}}"
+            value="{{correctCategoryIndex}}"
+            onChange="onCorrectCategoryPick"
+          >
+            <view class="picker-val">{{correctCategoryNames[correctCategoryIndex] || '请选择'}}</view>
+          </picker>
+        </view>
+        <view
+          class="correct-submit {{correcting ? 'correct-submit--loading' : ''}}"
+          hover-class="action-btn--press"
+          onTap="onSubmitCorrect"
+        >
+          <text>{{correcting ? '提交中…' : '确认修正'}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

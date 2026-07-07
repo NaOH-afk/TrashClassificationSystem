@@ -1,0 +1,104 @@
+<view class="page page-tab profile-page">
+  <!-- 用户信息卡片 -->
+  <view a:if="{{loggedIn}}" class="profile-header">
+    <view class="profile-header-deco"></view>
+    <view class="profile-header-row">
+      <view class="profile-avatar">
+        <view class="avatar-silhouette">
+          <view class="avatar-head"></view>
+          <view class="avatar-body"></view>
+        </view>
+      </view>
+      <view class="profile-info">
+        <view class="profile-name">{{username}}</view>
+        <view a:if="{{role}}" class="profile-role">{{role}}</view>
+        <view a:if="{{meLoading}}" class="profile-status">正在同步账号信息…</view>
+        <view a:if="{{meError}}" class="profile-status profile-status--err">{{meError}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view a:else class="profile-guest">
+    <view class="guest-avatar">
+      <view class="avatar-silhouette avatar-silhouette--muted">
+        <view class="avatar-head"></view>
+        <view class="avatar-body"></view>
+      </view>
+    </view>
+    <text class="guest-text">登录后查看个人信息</text>
+    <view class="guest-btn" onTap="onGoLogin">去登录</view>
+  </view>
+
+  <!-- 功能菜单（合并单卡，与查询页列表风格一致） -->
+  <view class="menu-card">
+    <view class="menu-item" hover-class="menu-item--press" onTap="onGoRecords">
+      <view class="menu-icon-wrap menu-icon-wrap--green">
+        <view class="menu-icon menu-icon--records">
+          <view class="icon-records-ring"></view>
+          <view class="icon-records-hand"></view>
+        </view>
+      </view>
+      <text class="menu-label">我的识别记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item" hover-class="menu-item--press" onTap="onHelp">
+      <view class="menu-icon-wrap menu-icon-wrap--orange">
+        <view class="menu-icon menu-icon--help">
+          <view class="icon-help-circle"></view>
+          <text class="icon-help-mark">?</text>
+        </view>
+      </view>
+      <text class="menu-label">使用帮助</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view a:if="{{showAdmin}}" class="menu-item" hover-class="menu-item--press" onTap="onAdminHub">
+      <view class="menu-icon-wrap">
+        <view class="menu-icon menu-icon--admin">
+          <view class="icon-admin-cell"></view>
+          <view class="icon-admin-cell"></view>
+          <view class="icon-admin-cell"></view>
+          <view class="icon-admin-cell"></view>
+        </view>
+      </view>
+      <text class="menu-label">管理后台</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item" hover-class="menu-item--press" onTap="onEnvSettings">
+      <view class="menu-icon-wrap">
+        <view class="menu-icon menu-icon--env">
+          <view class="icon-env-ring"></view>
+          <view class="icon-env-core"></view>
+        </view>
+      </view>
+      <text class="menu-label">接口环境</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view
+      a:if="{{loggedIn}}"
+      class="menu-item menu-item--logout"
+      hover-class="menu-item--press"
+      onTap="onLogout"
+    >
+      <view class="menu-icon-wrap menu-icon-wrap--danger">
+        <view class="menu-icon menu-icon--logout">
+          <view class="icon-logout-door"></view>
+          <view class="icon-logout-arrow">
+            <view class="icon-logout-arrow-line"></view>
+            <view class="icon-logout-arrow-head"></view>
+          </view>
+        </view>
+      </view>
+      <text class="menu-label menu-label--danger">退出登录</text>
+      <text class="menu-arrow menu-arrow--danger">›</text>
+    </view>
+  </view>
+
+  <view class="profile-footer">
+    <text class="profile-version">垃圾分类助手 v{{appVersion}}</text>
+  </view>
+</view>
+<app-tab-bar selected="{{3}}" />

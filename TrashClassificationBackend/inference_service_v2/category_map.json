@@ -1,0 +1,335 @@
+{
+  "_comment": "由 garbage_category 表自动生成，勿手改 id；更新: python manage.py export_category_map",
+  "categories": {
+    "塑料瓶": {
+      "fine_class_id": 1,
+      "code": "plastic_bottle",
+      "name": "塑料瓶"
+    },
+    "纸箱": {
+      "fine_class_id": 2,
+      "code": "cardboard",
+      "name": "纸箱"
+    },
+    "果皮": {
+      "fine_class_id": 3,
+      "code": "fruit_peel",
+      "name": "果皮"
+    },
+    "电池": {
+      "fine_class_id": 4,
+      "code": "battery",
+      "name": "电池"
+    },
+    "灯泡": {
+      "fine_class_id": 5,
+      "code": "bulb",
+      "name": "灯泡"
+    },
+    "烟头": {
+      "fine_class_id": 6,
+      "code": "cigarette",
+      "name": "烟头"
+    },
+    "一次性手套": {
+      "fine_class_id": 8,
+      "code": "other_0efae3ede6",
+      "name": "一次性手套"
+    },
+    "一次性餐具": {
+      "fine_class_id": 9,
+      "code": "other_095e687f8e",
+      "name": "一次性餐具"
+    },
+    "便利贴": {
+      "fine_class_id": 10,
+      "code": "other_343242007b",
+      "name": "便利贴"
+    },
+    "其他垃圾": {
+      "fine_class_id": 11,
+      "code": "other_659a259676",
+      "name": "其他垃圾"
+    },
+    "卫生纸": {
+      "fine_class_id": 12,
+      "code": "other_4c2ebc1365",
+      "name": "卫生纸"
+    },
+    "口香糖": {
+      "fine_class_id": 13,
+      "code": "other_7e857612c7",
+      "name": "口香糖"
+    },
+    "尿不湿": {
+      "fine_class_id": 14,
+      "code": "other_f5e8ec254f",
+      "name": "尿不湿"
+    },
+    "棉花棒": {
+      "fine_class_id": 15,
+      "code": "other_4b2cce8698",
+      "name": "棉花棒"
+    },
+    "毛发": {
+      "fine_class_id": 16,
+      "code": "other_d502370f61",
+      "name": "毛发"
+    },
+    "灰渣": {
+      "fine_class_id": 17,
+      "code": "other_7b72a3729d",
+      "name": "灰渣"
+    },
+    "破碎镜子": {
+      "fine_class_id": 18,
+      "code": "other_1c34630eda",
+      "name": "破碎镜子"
+    },
+    "竹签": {
+      "fine_class_id": 19,
+      "code": "other_6234327973",
+      "name": "竹签"
+    },
+    "蜡烛残渣": {
+      "fine_class_id": 20,
+      "code": "other_70acbb9a2d",
+      "name": "蜡烛残渣"
+    },
+    "陶瓷碎片": {
+      "fine_class_id": 21,
+      "code": "other_a85041bd06",
+      "name": "陶瓷碎片"
+    },
+    "面膜纸": {
+      "fine_class_id": 22,
+      "code": "other_601450d1ce",
+      "name": "面膜纸"
+    },
+    "剩饭": {
+      "fine_class_id": 23,
+      "code": "kitchen_9c53387dfd",
+      "name": "剩饭"
+    },
+    "果核": {
+      "fine_class_id": 24,
+      "code": "kitchen_b95d0cedaf",
+      "name": "果核"
+    },
+    "玉米芯": {
+      "fine_class_id": 25,
+      "code": "kitchen_6995738987",
+      "name": "玉米芯"
+    },
+    "瓜子壳": {
+      "fine_class_id": 26,
+      "code": "kitchen_223debd289",
+      "name": "瓜子壳"
+    },
+    "花生壳": {
+      "fine_class_id": 27,
+      "code": "kitchen_4993dfa025",
+      "name": "花生壳"
+    },
+    "茶叶渣": {
+      "fine_class_id": 28,
+      "code": "kitchen_558e9a1e0c",
+      "name": "茶叶渣"
+    },
+    "菜叶": {
+      "fine_class_id": 29,
+      "code": "kitchen_8673612c0d",
+      "name": "菜叶"
+    },
+    "蔬菜残余": {
+      "fine_class_id": 30,
+      "code": "kitchen_efc07a8626",
+      "name": "蔬菜残余"
+    },
+    "虾壳": {
+      "fine_class_id": 31,
+      "code": "kitchen_231dac68ef",
+      "name": "虾壳"
+    },
+    "蛋壳": {
+      "fine_class_id": 32,
+      "code": "kitchen_a3c1676cf4",
+      "name": "蛋壳"
+    },
+    "豆渣": {
+      "fine_class_id": 33,
+      "code": "kitchen_e4ecf2c98e",
+      "name": "豆渣"
+    },
+    "过期奶粉": {
+      "fine_class_id": 34,
+      "code": "kitchen_0604eb57e8",
+      "name": "过期奶粉"
+    },
+    "面包": {
+      "fine_class_id": 35,
+      "code": "kitchen_e51a450767",
+      "name": "面包"
+    },
+    "饼干屑": {
+      "fine_class_id": 36,
+      "code": "kitchen_e9c5566794",
+      "name": "饼干屑"
+    },
+    "骨头": {
+      "fine_class_id": 37,
+      "code": "kitchen_856b487dc9",
+      "name": "骨头"
+    },
+    "鱼骨": {
+      "fine_class_id": 38,
+      "code": "kitchen_db5166fdb3",
+      "name": "鱼骨"
+    },
+    "书本": {
+      "fine_class_id": 39,
+      "code": "recyclable_6af725c446",
+      "name": "书本"
+    },
+    "信封": {
+      "fine_class_id": 40,
+      "code": "recyclable_e2113d88d4",
+      "name": "信封"
+    },
+    "塑料容器": {
+      "fine_class_id": 41,
+      "code": "recyclable_4c7ff791ed",
+      "name": "塑料容器"
+    },
+    "废纸": {
+      "fine_class_id": 42,
+      "code": "recyclable_bef838fc41",
+      "name": "废纸"
+    },
+    "报纸": {
+      "fine_class_id": 43,
+      "code": "recyclable_ac65355d83",
+      "name": "报纸"
+    },
+    "旧手机": {
+      "fine_class_id": 44,
+      "code": "recyclable_57001b022b",
+      "name": "旧手机"
+    },
+    "旧衣物": {
+      "fine_class_id": 45,
+      "code": "recyclable_9252760125",
+      "name": "旧衣物"
+    },
+    "易拉罐": {
+      "fine_class_id": 46,
+      "code": "recyclable_2ae0c5480b",
+      "name": "易拉罐"
+    },
+    "泡沫塑料": {
+      "fine_class_id": 47,
+      "code": "recyclable_6a2dd89be2",
+      "name": "泡沫塑料"
+    },
+    "牛奶盒": {
+      "fine_class_id": 48,
+      "code": "recyclable_954d247a7c",
+      "name": "牛奶盒"
+    },
+    "玻璃瓶": {
+      "fine_class_id": 49,
+      "code": "recyclable_d3a788d0f8",
+      "name": "玻璃瓶"
+    },
+    "电线": {
+      "fine_class_id": 50,
+      "code": "recyclable_ed3c996c5b",
+      "name": "电线"
+    },
+    "纸袋": {
+      "fine_class_id": 51,
+      "code": "recyclable_a7653f7fa9",
+      "name": "纸袋"
+    },
+    "铁罐": {
+      "fine_class_id": 52,
+      "code": "recyclable_af1f2cf31e",
+      "name": "铁罐"
+    },
+    "铝箔": {
+      "fine_class_id": 53,
+      "code": "recyclable_b3716c4520",
+      "name": "铝箔"
+    },
+    "废农药瓶": {
+      "fine_class_id": 54,
+      "code": "hazardous_7f8507734f",
+      "name": "废农药瓶"
+    },
+    "废旧蓄电池": {
+      "fine_class_id": 55,
+      "code": "hazardous_6bc8fbdfef",
+      "name": "废旧蓄电池"
+    },
+    "废胶片": {
+      "fine_class_id": 56,
+      "code": "hazardous_74c6c7d3f2",
+      "name": "废胶片"
+    },
+    "打印机墨盒": {
+      "fine_class_id": 57,
+      "code": "hazardous_0d4376bcc1",
+      "name": "打印机墨盒"
+    },
+    "指甲油": {
+      "fine_class_id": 58,
+      "code": "hazardous_4bee3c1a3f",
+      "name": "指甲油"
+    },
+    "杀虫剂罐": {
+      "fine_class_id": 59,
+      "code": "hazardous_80a1d7b19d",
+      "name": "杀虫剂罐"
+    },
+    "染发剂": {
+      "fine_class_id": 60,
+      "code": "hazardous_2f8806bf1e",
+      "name": "染发剂"
+    },
+    "水银温度计": {
+      "fine_class_id": 61,
+      "code": "hazardous_2ab29e45de",
+      "name": "水银温度计"
+    },
+    "油漆桶": {
+      "fine_class_id": 62,
+      "code": "hazardous_f0c617ea6f",
+      "name": "油漆桶"
+    },
+    "消毒液瓶": {
+      "fine_class_id": 63,
+      "code": "hazardous_9963bd90c1",
+      "name": "消毒液瓶"
+    },
+    "荧光灯管": {
+      "fine_class_id": 64,
+      "code": "hazardous_fa8cde3838",
+      "name": "荧光灯管"
+    },
+    "药品": {
+      "fine_class_id": 65,
+      "code": "hazardous_19fa37f83b",
+      "name": "药品"
+    },
+    "过期化妆品": {
+      "fine_class_id": 66,
+      "code": "hazardous_ad76ae03e8",
+      "name": "过期化妆品"
+    }
+  },
+  "aliases": {
+    "烟蒂": "烟头",
+    "废旧蓄电池": "电池",
+    "荧光灯管": "灯泡"
+  }
+}

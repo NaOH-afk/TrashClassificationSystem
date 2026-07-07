@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="card">
+    <view class="section-title">垃圾识别</view>
+    <view class="source-tip">来源：{{sourceLabel}}（{{source}}）</view>
+    <view class="source-tip warn" a:if="{{isCamera}}">模拟器通常无法真拍照，会打开选图页；请用真机调试或改用相册识别</view>
+
+    <view a:if="{{previewUrl}}" class="preview-wrap">
+      <image class="preview-img" src="{{previewUrl}}" mode="aspectFit" />
+    </view>
+
+    <view a:if="{{uploading}}" class="loading-text">识别中，请稍候…</view>
+    <view a:elif="{{error}}" class="error-text">{{error}}</view>
+
+    <button
+      a:if="{{!uploading}}"
+      type="primary"
+      onTap="onPickImage"
+    >
+      {{previewUrl ? '重新选择' : (isCamera ? '重新拍照' : '选择图片')}}
+    </button>
+    <button
+      a:if="{{previewUrl && !uploading}}"
+      class="submit-btn"
+      type="primary"
+      onTap="onSubmit"
+    >
+      开始识别
+    </button>
+  </view>
+</view>

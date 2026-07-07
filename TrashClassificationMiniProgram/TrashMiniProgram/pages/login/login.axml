@@ -1,0 +1,97 @@
+<view class="auth-page">
+  <view class="auth-card">
+    <view class="brand">
+      <view class="brand-logo">♻</view>
+      <view class="brand-title">智能垃圾分类</view>
+      <view class="brand-welcome">欢迎回来，请登录</view>
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-user">
+          <view class="icon-user-head"></view>
+          <view class="icon-user-body"></view>
+        </view>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        data-field="username"
+        onInput="onFieldInput"
+      />
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-lock">
+          <view class="icon-lock-arch"></view>
+          <view class="icon-lock-body">
+            <view class="icon-lock-slot"></view>
+          </view>
+        </view>
+      </view>
+      <input
+        class="input-field input-field--pwd"
+        password="{{!showPassword}}"
+        placeholder="请输入密码"
+        value="{{password}}"
+        data-field="password"
+        onInput="onFieldInput"
+      />
+      <view class="pwd-toggle" onTap="onTogglePassword">
+        <view class="icon-eye {{showPassword ? 'icon-eye--hide' : ''}}">
+          <view class="icon-eye-shape">
+            <view class="icon-eye-pupil"></view>
+          </view>
+          <view class="icon-eye-slash"></view>
+        </view>
+      </view>
+    </view>
+
+    <checkbox-group class="remember-row" onChange="onRememberChange">
+      <label class="remember-label">
+        <checkbox value="remember" checked="{{rememberPassword}}" color="#1677FF" />
+        <text class="remember-text">记住密码</text>
+      </label>
+    </checkbox-group>
+
+    <view class="env-section">
+      <view class="env-header">
+        <text class="env-label">接口环境</text>
+        <view class="env-help-btn" onTap="onToggleEnvTip">
+          <text class="env-help-icon">?</text>
+        </view>
+      </view>
+      <radio-group class="env-group" onChange="onEnvChange">
+        <label class="env-item">
+          <radio value="lan" checked="{{baseEnv === 'lan'}}" color="#1677FF" />
+          <text>局域网</text>
+        </label>
+        <label class="env-item">
+          <radio value="local" checked="{{baseEnv === 'local'}}" color="#1677FF" />
+          <text>本机 127.0.0.1</text>
+        </label>
+      </radio-group>
+      <view class="env-tip" a:if="{{envTipExpanded}}">
+        <text>① 模拟器：选「本机」→ IDE「详情-域名信息」勾选「忽略 HTTP 请求域名合法性校验」。</text>
+        <text>② 真机：选「局域网」→ 同上必须勾选忽略 → 点 IDE「真机调试」扫码（勾选「使用局域网连接」），等「远程调试已连接」后再登录。</text>
+        <text>③ 上线/体验版才需在开放平台配 HTTPS 域名；开发阶段用②即可。</text>
+      </view>
+    </view>
+
+    <button
+      class="btn-auth"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      onTap="onLogin"
+    >
+      {{loading ? '登录中…' : '登 录'}}
+    </button>
+  </view>
+
+  <view class="link-footer">
+    <text class="link-footer-text">没有账号？</text>
+    <text class="link-footer-action" onTap="onGoRegister">注册</text>
+  </view>
+</view>

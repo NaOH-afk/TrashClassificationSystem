@@ -1,0 +1,161 @@
+<view class="page models-page">
+  <view class="toolbar">
+    <view class="toolbar-btns">
+      <view
+        class="btn btn-secondary {{refreshing ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onReload"
+      >
+        <view a:if="{{refreshing}}" class="btn-spinner"></view>
+        <text>{{refreshing ? '刷新中' : '刷新'}}</text>
+      </view>
+      <view
+        class="btn btn-secondary {{aiLoading ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onOpenCompareModal"
+      >
+        <text>AI 对比</text>
+      </view>
+    </view>
+    <text class="ai-status {{aiStatusOk ? 'ai-status--ok' : 'ai-status--err'}}">{{aiStatusText}}</text>
+  </view>
+
+  <view class="list-header">
+    <text class="list-title">模型列表</text>
+  </view>
+
+  <view a:if="{{loading && list.length === 0}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{loadError && list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{loadError}}</text>
+    <view class="btn btn-secondary btn-sm state-btn" hover-class="btn--press" onTap="onReload">重新加载</view>
+  </view>
+
+  <view a:elif="{{list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">🤖</text>
+    <text class="state-text">暂无模型数据</text>
+  </view>
+
+  <view a:else class="list-panel">
+    <view class="model-item" a:for="{{list}}" a:for-item="item" key="{{item.id}}">
+      <view class="model-head">
+        <view class="model-title-wrap">
+          <text class="model-name">{{item.name}}</text>
+          <view class="model-meta">
+            <text class="model-meta-text">ID {{item.id}}</text>
+            <text a:if="{{item.pathPrefix}}" class="model-path-prefix"> · {{item.pathPrefix}}</text>
+            <text class="model-path-short">{{item.pathShort || item.file_path}}</text>
+          </view>
+        </view>
+        <text class="status-badge {{item.is_active ? 'status-badge--on' : 'status-badge--off'}}">
+          {{item.activeText}}
+        </text>
+      </view>
+
+      <view class="acc-row">
+        <text class="acc-tag acc-tag--train">train {{item.train_acc}}</text>
+        <text class="acc-tag acc-tag--val">val {{item.val_acc}}</text>
+        <text class="acc-tag acc-tag--test acc-tag--highlight">test {{item.test_acc}}</text>
+      </view>
+
+      <view a:if="{{item.timeText || item.trained_at}}" class="model-time">
+        {{item.timeText || item.trained_at}}
+      </view>
+
+      <view class="model-actions">
+        <view
+          a:if="{{!item.is_active}}"
+          class="action-btn action-btn--activate"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          catchTap="onToggleActive"
+        >
+          {{activatingId === item.id ? '启用中…' : '设为启用'}}
+        </view>
+        <view
+          class="action-btn action-btn--ai"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          catchTap="onModelAiAnalyze"
+        >
+          AI 分析
+        </view>
+        <view
+          class="action-btn action-btn--eval"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          catchTap="onViewEval"
+        >
+          查看评估
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view a:if="{{loadingMore}}" class="list-footer">
+    <view class="btn-spinner btn-spinner--dark"></view>
+    <text>加载更多…</text>
+  </view>
+  <view a:elif="{{!hasMore && list.length > 0}}" class="list-footer list-footer--end">— 已加载全部 —</view>
+
+  <!-- AI 分析结果 -->
+  <view a:if="{{aiModalVisible}}" class="modal-mask" onTap="onCloseAiModal">
+    <view class="modal-panel ai-modal-panel" catchTap="onAiModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">{{aiView && aiView.title ? aiView.title : 'AI 分析'}}</text>
+        <text class="modal-close" onTap="onCloseAiModal">×</text>
+      </view>
+      <view class="ai-modal-body">
+        <view a:if="{{aiIdle && !aiError}}" class="ai-model-switch">
+          <view
+            class="ai-model-chip {{item.active ? 'ai-model-chip--active' : ''}}"
+            a:for="{{aiPresets}}"
+            a:for-item="item"
+            key="{{item.id}}"
+            data-id="{{item.id}}"
+            onTap="onSwitchAiPreset"
+          >{{item.label}}</view>
+        </view>
+        <ai-insight-body
+          idle="{{aiIdle}}"
+          loading="{{aiLoading}}"
+          error="{{aiError}}"
+          view="{{aiView}}"
+          loading-hint="{{aiLoadingHint}}"
+          show-empty="{{aiShowEmpty}}"
+          onCancel="onAiCancel"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 双模型对比 -->
+  <view a:if="{{compareModalVisible}}" class="modal-mask" onTap="onCloseCompareModal">
+    <view class="modal-panel" catchTap="onAiModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">AI 模型对比</text>
+        <text class="modal-close" onTap="onCloseCompareModal">×</text>
+      </view>
+      <view class="compare-modal-body">
+      <view class="compare-form-row">
+        <text class="label">模型 A</text>
+        <picker mode="selector" range="{{compareNames}}" value="{{compareIndexA}}" onChange="onComparePickerA">
+          <view class="compare-picker">{{compareNames[compareIndexA] || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="compare-form-row">
+        <text class="label">模型 B</text>
+        <picker mode="selector" range="{{compareNames}}" value="{{compareIndexB}}" onChange="onComparePickerB">
+          <view class="compare-picker">{{compareNames[compareIndexB] || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="btn btn-primary" hover-class="btn--press" onTap="onRunCompareAi">开始对比分析</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="page hub-page">
+  <view class="hub-top">
+    <text class="admin-badge">Admin</text>
+    <text class="hub-top-desc">管理员专属功能</text>
+  </view>
+
+  <view class="menu-grid">
+    <view
+      a:for="{{menus}}"
+      key="{{item.id}}"
+      class="menu-card {{item.wide ? 'menu-card--stats' : ''}}"
+      hover-class="menu-card--press"
+      data-route="{{item.route}}"
+      onTap="onMenuTap"
+    >
+      <view class="menu-icon-wrap menu-icon-wrap--{{item.icon}}">
+        <view a:if="{{item.icon === 'list'}}" class="icon-list">
+          <view class="icon-list-line"></view>
+          <view class="icon-list-line"></view>
+          <view class="icon-list-line"></view>
+        </view>
+        <view a:elif="{{item.icon === 'grid'}}" class="icon-grid">
+          <view class="icon-grid-cell"></view>
+          <view class="icon-grid-cell"></view>
+          <view class="icon-grid-cell"></view>
+          <view class="icon-grid-cell"></view>
+        </view>
+        <view a:elif="{{item.icon === 'file'}}" class="icon-file">
+          <view class="icon-file-body"></view>
+          <view class="icon-file-fold"></view>
+        </view>
+        <view a:elif="{{item.icon === 'model'}}" class="icon-model">
+          <view class="icon-model-layer icon-model-layer--1"></view>
+          <view class="icon-model-layer icon-model-layer--2"></view>
+          <view class="icon-model-layer icon-model-layer--3"></view>
+        </view>
+        <view a:else class="icon-chart">
+          <view class="icon-chart-bar icon-chart-bar--1"></view>
+          <view class="icon-chart-bar icon-chart-bar--2"></view>
+          <view class="icon-chart-bar icon-chart-bar--3"></view>
+        </view>
+      </view>
+      <text class="menu-title">{{item.title}}</text>
+      <text class="menu-desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,266 @@
+.records-page {
+  padding-top: 8rpx;
+}
+
+.records-toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.toolbar-btn {
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #1677ff;
+  background: #fff;
+  border-radius: 32rpx;
+  border: 2rpx solid #d6e4ff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.toolbar-btn--danger {
+  color: #ff4d4f;
+  border-color: #ffccc7;
+  background: #fff2f0;
+}
+
+.toolbar-btn--disabled {
+  opacity: 0.5;
+}
+
+.toolbar-btn--press {
+  opacity: 0.88;
+}
+
+.record-card--selected {
+  border: 2rpx solid #1677ff;
+  box-shadow: 0 8rpx 24rpx rgba(22, 119, 255, 0.12);
+}
+
+.record-select {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  z-index: 2;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid #d9d9d9;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.record-select--on {
+  border-color: #1677ff;
+  background: #1677ff;
+  box-shadow: inset 0 0 0 6rpx #fff;
+}
+
+/* 空状态 / 加载 */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 32rpx;
+}
+
+.state-box--card {
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.05);
+  margin-top: 16rpx;
+}
+
+.state-emoji {
+  font-size: 56rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.7;
+}
+
+.state-text {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.state-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.state-btn {
+  margin-top: 28rpx;
+  padding: 14rpx 48rpx;
+  font-size: 26rpx;
+  color: #1677ff;
+  background: #e8f3ff;
+  border-radius: 32rpx;
+}
+
+.state-btn--primary {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4096ff 0%, #1677ff 100%);
+  box-shadow: 0 6rpx 16rpx rgba(22, 119, 255, 0.25);
+}
+
+.page-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 16rpx;
+  border: 4rpx solid #e8ecf0;
+  border-top-color: #1677ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 历史卡片 */
+.record-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 24rpx 28rpx 24rpx 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.record-card--press {
+  background: #fafbfc;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.record-delete {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.record-delete--loading {
+  opacity: 0.5;
+}
+
+.delete-text {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #999;
+  font-weight: 300;
+}
+
+.record-thumb {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: #f0f2f5;
+}
+
+.record-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-thumb-placeholder {
+  font-size: 40rpx;
+  opacity: 0.35;
+}
+
+.record-body {
+  flex: 1;
+  min-width: 0;
+  padding-right: 40rpx;
+}
+
+.record-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.record-body .major-tag {
+  flex-shrink: 0;
+  margin-right: 12rpx;
+}
+
+.record-conf {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #1677ff;
+}
+
+.record-time {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.list-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 0 8rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.list-footer--end {
+  color: #ccc;
+  letter-spacing: 2rpx;
+}
+
+.btn-spinner {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-spinner--sm {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 8rpx;
+  border-width: 3rpx;
+  border-color: #e8ecf0;
+  border-top-color: #1677ff;
+}

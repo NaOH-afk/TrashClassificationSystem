@@ -1,0 +1,109 @@
+<view class="auth-page">
+  <view class="auth-card">
+    <view class="brand">
+      <view class="brand-logo">♻</view>
+      <view class="brand-title">智能垃圾分类</view>
+      <view class="brand-welcome">创建账号，加入我们</view>
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-user">
+          <view class="icon-user-head"></view>
+          <view class="icon-user-body"></view>
+        </view>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        data-field="username"
+        onInput="onFieldInput"
+      />
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-mail">
+          <view class="icon-mail-flap"></view>
+          <view class="icon-mail-box"></view>
+        </view>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入邮箱"
+        value="{{email}}"
+        data-field="email"
+        onInput="onFieldInput"
+      />
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-lock">
+          <view class="icon-lock-arch"></view>
+          <view class="icon-lock-body">
+            <view class="icon-lock-slot"></view>
+          </view>
+        </view>
+      </view>
+      <input
+        class="input-field input-field--pwd"
+        password="{{!showPassword}}"
+        placeholder="请输入密码"
+        value="{{password}}"
+        data-field="password"
+        onInput="onFieldInput"
+      />
+      <view class="pwd-toggle" onTap="onTogglePassword">
+        <view class="icon-eye {{showPassword ? 'icon-eye--hide' : ''}}">
+          <view class="icon-eye-shape">
+            <view class="icon-eye-pupil"></view>
+          </view>
+          <view class="icon-eye-slash"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="input-wrap">
+      <view class="icon-box">
+        <view class="icon-lock">
+          <view class="icon-lock-arch"></view>
+          <view class="icon-lock-body">
+            <view class="icon-lock-slot"></view>
+          </view>
+        </view>
+      </view>
+      <input
+        class="input-field input-field--pwd"
+        password="{{!showPasswordConfirm}}"
+        placeholder="请再次输入密码"
+        value="{{passwordConfirm}}"
+        data-field="passwordConfirm"
+        onInput="onFieldInput"
+      />
+      <view class="pwd-toggle" onTap="onTogglePasswordConfirm">
+        <view class="icon-eye {{showPasswordConfirm ? 'icon-eye--hide' : ''}}">
+          <view class="icon-eye-shape">
+            <view class="icon-eye-pupil"></view>
+          </view>
+          <view class="icon-eye-slash"></view>
+        </view>
+      </view>
+    </view>
+
+    <button
+      class="btn-auth"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      onTap="onRegister"
+    >
+      {{loading ? '注册中…' : '注 册'}}
+    </button>
+  </view>
+
+  <view class="link-footer">
+    <text class="link-footer-text">已有账号？</text>
+    <text class="link-footer-action" onTap="onGoLogin">去登录</text>
+  </view>
+</view>

@@ -1,0 +1,219 @@
+<view class="page model-detail-page">
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{error}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{error}}</text>
+  </view>
+
+  <block a:else>
+    <!-- 模型信息卡片 -->
+    <view class="info-card">
+      <view class="model-head">
+        <text class="model-name">{{model.name}}</text>
+        <text class="status-badge {{model.is_active ? 'status-badge--on' : 'status-badge--off'}}">
+          {{model.activeText}}
+        </text>
+      </view>
+
+      <view class="acc-section">
+        <text class="section-label">准确率</text>
+        <view class="acc-tags">
+          <text class="acc-tag acc-tag--train">train {{model.train_acc}}</text>
+          <text class="acc-tag acc-tag--val">val {{model.val_acc}}</text>
+          <text class="acc-tag acc-tag--test acc-tag--highlight">test {{model.test_acc}}</text>
+        </view>
+
+        <view class="acc-bars">
+          <view class="acc-bar-item">
+            <view class="acc-bar-head">
+              <text class="acc-bar-label acc-bar-label--train">训练集</text>
+              <text class="acc-bar-value">{{model.train.text}}</text>
+            </view>
+            <view class="acc-bar-track">
+              <view
+                class="acc-bar-fill acc-bar-fill--train {{model.train.isZero ? 'acc-bar-fill--zero' : ''}}"
+                style="width: {{model.train.barWidth}}"
+              ></view>
+            </view>
+          </view>
+          <view class="acc-bar-item">
+            <view class="acc-bar-head">
+              <text class="acc-bar-label acc-bar-label--val">验证集</text>
+              <text class="acc-bar-value">{{model.val.text}}</text>
+            </view>
+            <view class="acc-bar-track">
+              <view
+                class="acc-bar-fill acc-bar-fill--val {{model.val.isZero ? 'acc-bar-fill--zero' : ''}}"
+                style="width: {{model.val.barWidth}}"
+              ></view>
+            </view>
+          </view>
+          <view class="acc-bar-item acc-bar-item--highlight">
+            <view class="acc-bar-head">
+              <text class="acc-bar-label acc-bar-label--test">测试集</text>
+              <text class="acc-bar-value acc-bar-value--test">{{model.test.text}}</text>
+            </view>
+            <view class="acc-bar-track">
+              <view
+                class="acc-bar-fill acc-bar-fill--test {{model.test.isZero ? 'acc-bar-fill--zero' : ''}}"
+                style="width: {{model.test.barWidth}}"
+              ></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="meta-list">
+        <view class="meta-row">
+          <text class="meta-label">模型 ID</text>
+          <text class="meta-value">{{model.id}}</text>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">权重路径</text>
+          <view class="path-wrap">
+            <text a:if="{{model.pathPrefix}}" class="path-prefix">{{model.pathPrefix}}</text>
+            <text class="path-short">{{model.pathShort || model.file_path || '暂无路径'}}</text>
+          </view>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">训练时间</text>
+          <text class="meta-value">{{model.timeText || model.trained_at || '暂无时间信息'}}</text>
+        </view>
+      </view>
+
+      <view a:if="{{model.description}}" class="model-desc">
+        <text class="desc-icon">💡</text>
+        <text class="desc-text">{{model.description}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="toolbar-btns">
+      <view
+        a:if="{{!model.is_active}}"
+        class="btn btn-primary {{activating ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onActivate"
+      >
+        <view a:if="{{activating}}" class="btn-spinner"></view>
+        <text>{{activating ? '启用中…' : '设为当前启用模型'}}</text>
+      </view>
+      <view
+        class="btn btn-secondary {{evalLoading ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onLoadEvaluation"
+      >
+        <view a:if="{{evalLoading}}" class="btn-spinner btn-spinner--blue"></view>
+        <text>{{evalLoading ? '加载中…' : '查看评估结果'}}</text>
+      </view>
+    </view>
+
+    <!-- 评估报告 -->
+    <view class="eval-card" a:if="{{showEvaluation}}">
+      <view class="eval-title">评估报告</view>
+      <text class="eval-desc">展示模型在测试集上的识别表现，帮助判断是否启用</text>
+
+      <view a:if="{{evalLoading}}" class="eval-loading">
+        <view class="page-spinner"></view>
+        <text class="state-text">加载评估数据…</text>
+      </view>
+
+      <view a:elif="{{evalError}}" class="eval-empty-box">
+        <text class="eval-empty-icon">📊</text>
+        <text class="eval-empty-text">{{evalError}}</text>
+      </view>
+
+      <block a:elif="{{evaluation}}">
+        <view class="eval-summary">
+          <view class="summary-main">
+            <text class="summary-label">整体准确率</text>
+            <text class="summary-value">{{evaluation.accuracyText}}</text>
+          </view>
+          <view class="summary-bar-track">
+            <view
+              class="summary-bar-fill {{evaluation.accuracyBar.isZero ? 'summary-bar-fill--zero' : ''}}"
+              style="width: {{evaluation.accuracyBar.barWidth}}"
+            ></view>
+          </view>
+          <text a:if="{{evaluation.evaluatedAtText}}" class="summary-time">
+            评估时间：{{evaluation.evaluatedAtText}}
+          </text>
+        </view>
+
+        <view class="eval-section">
+          <text class="eval-label">混淆矩阵</text>
+          <text class="eval-hint">行 = 真实类别，列 = 预测类别；对角线为正确识别</text>
+
+          <view a:if="{{!evaluation.matrixHasData}}" class="eval-empty-inline">暂无混淆矩阵数据</view>
+
+          <block a:else>
+            <scroll-view class="matrix-scroll" scroll-x="true">
+              <view class="matrix-table">
+                <view class="matrix-row matrix-row--head">
+                  <view class="cell cell--corner"></view>
+                  <view class="cell cell--head" a:for="{{evaluation.matrixColLabels}}" a:for-item="col" key="{{col.code}}">
+                    <text class="head-text">{{col.displayLabel}}</text>
+                  </view>
+                </view>
+
+                <view class="matrix-row" a:for="{{evaluation.matrixRows}}" a:for-item="row" key="{{row.rowCode}}">
+                  <view class="cell cell--row-head">
+                    <text class="head-text">{{row.rowLabel}}</text>
+                  </view>
+                  <view
+                    class="cell cell--data {{cell.isDiag ? 'cell--diag cell--diag-strong' : ''}}"
+                    a:for="{{row.cells}}"
+                    a:for-item="cell"
+                    key="{{cell.colCode}}"
+                    style="background: {{cell.bgColor}}"
+                  >
+                    <text class="cell-val">{{cell.val}}</text>
+                  </view>
+                </view>
+              </view>
+            </scroll-view>
+
+            <view class="matrix-legend">
+              <text class="legend-label">少</text>
+              <view class="legend-bar"></view>
+              <text class="legend-label">多</text>
+            </view>
+          </block>
+        </view>
+
+        <view class="eval-section">
+          <text class="eval-label">分类报告</text>
+          <text class="eval-hint">各类别的精确率、召回率与 F1 分数</text>
+
+          <view a:if="{{!evaluation.hasReport}}" class="eval-empty-inline">暂无分类报告数据</view>
+
+          <view a:else class="report-table">
+            <view class="report-head">
+              <text class="report-th report-th--name">类别</text>
+              <text class="report-th">精确率</text>
+              <text class="report-th">召回率</text>
+              <text class="report-th">F1</text>
+              <text class="report-th">样本</text>
+            </view>
+            <view
+              class="report-row {{item.isLast ? 'report-row--last' : ''}}"
+              a:for="{{evaluation.reportRows}}"
+              a:for-item="item"
+              key="{{item.name}}"
+            >
+              <text class="report-td report-td--name">{{item.name}}</text>
+              <text class="report-td">{{item.precision}}</text>
+              <text class="report-td">{{item.recall}}</text>
+              <text class="report-td">{{item.f1}}</text>
+              <text class="report-td">{{item.support}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>

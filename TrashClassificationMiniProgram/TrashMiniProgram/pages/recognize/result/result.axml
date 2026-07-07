@@ -1,0 +1,66 @@
+<view class="page">
+  <view a:if="{{!ready}}" class="loading-text">加载结果…</view>
+  <block a:else>
+    <image a:if="{{imageUrl}}" class="result-image" src="{{imageUrl}}" mode="widthFix" />
+
+    <view class="card result-main">
+      <view class="result-label">识别结果</view>
+      <view class="result-fine" style="color: {{majorClassColor}}">{{fineClassName}}</view>
+      <view a:if="{{isCorrected}}" class="corrected-badge">已人工修正</view>
+      <view class="major-tag major-tag--{{majorClassCode}}">{{majorClassName}}</view>
+      <view a:if="{{isCorrected && predictedFineClassName}}" class="predicted-note">
+        原预测：{{predictedFineClassName}}<text a:if="{{predictedMajorClassName}}">（{{predictedMajorClassName}}）</text>
+      </view>
+      <view class="result-conf">置信度 {{confidence}}</view>
+      <view a:if="{{inferenceMs}}" class="result-meta">耗时 {{inferenceMs}} ms</view>
+      <view a:if="{{recordId}}" class="result-meta">记录 ID：{{recordId}}</view>
+    </view>
+
+    <view class="card" a:if="{{top3List.length > 0}}">
+      <view class="section-title">Top-3 预测</view>
+      <view class="top-row" a:for="{{top3List}}" key="rank">
+        <text>{{item.rank}}. {{item.name}}</text>
+        <text class="top-pct">{{item.confidence}}</text>
+      </view>
+    </view>
+
+    <button a:if="{{recordId}}" type="default" onTap="onOpenCorrectModal">分类不对？修正</button>
+    <button type="primary" onTap="onAgain">再识别一次</button>
+    <button a:if="{{recordId && loggedIn}}" onTap="onViewRecord">查看历史详情</button>
+  </block>
+
+  <!-- 修正分类弹窗 -->
+  <view a:if="{{correctModalVisible}}" class="modal-mask" onTap="onCloseCorrectModal">
+    <view class="modal-panel" catchTap="onCorrectModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">修正分类</text>
+        <text class="modal-close" onTap="onCloseCorrectModal">×</text>
+      </view>
+      <view class="correct-tip">选择正确的垃圾类别</view>
+      <view a:if="{{correctCategoriesLoading}}" class="correct-loading">
+        <text class="loading-text">加载类别…</text>
+      </view>
+      <block a:else>
+        <view class="form-row">
+          <text class="label">细分类</text>
+          <picker
+            mode="selector"
+            range="{{correctCategoryNames}}"
+            value="{{correctCategoryIndex}}"
+            onChange="onCorrectCategoryPick"
+          >
+            <view class="picker-val">{{correctCategoryNames[correctCategoryIndex] || '请选择'}}</view>
+          </picker>
+        </view>
+        <button
+          type="primary"
+          loading="{{correcting}}"
+          disabled="{{correcting}}"
+          onTap="onSubmitCorrect"
+        >
+          {{correcting ? '提交中…' : '确认修正'}}
+        </button>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+@import './styles/theme.acss';
+@import './styles/category-colors.acss';
+@import './styles/common.acss';
+
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: #f5f7fa;
+}

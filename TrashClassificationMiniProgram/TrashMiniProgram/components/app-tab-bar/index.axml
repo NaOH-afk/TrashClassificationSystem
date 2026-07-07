@@ -1,0 +1,62 @@
+<view class="tab-bar">
+
+  <view
+
+    class="tab-item {{selected === index ? 'active' : ''}}"
+
+    a:for="{{list}}"
+
+    a:for-index="index"
+
+    key="pagePath"
+
+    data-index="{{index}}"
+
+    data-path="{{item.pagePath}}"
+
+    onTap="onSwitch"
+
+  >
+
+    <view class="tab-icon-wrap">
+
+      <view a:if="{{item.icon === 'home'}}" class="tab-icon tab-icon-home">
+
+        <view class="tab-icon-home-roof"></view>
+
+        <view class="tab-icon-home-body"></view>
+
+      </view>
+
+      <view a:elif="{{item.icon === 'search'}}" class="tab-icon tab-icon-search">
+
+        <view class="tab-icon-search-circle"></view>
+
+        <view class="tab-icon-search-handle"></view>
+
+      </view>
+
+      <view a:elif="{{item.icon === 'history'}}" class="tab-icon tab-icon-history">
+
+        <view class="tab-icon-history-ring"></view>
+
+        <view class="tab-icon-history-hand"></view>
+
+      </view>
+
+      <view a:else class="tab-icon tab-icon-profile">
+
+        <view class="tab-icon-profile-head"></view>
+
+        <view class="tab-icon-profile-body"></view>
+
+      </view>
+
+    </view>
+
+    <text class="tab-text">{{item.name}}</text>
+
+  </view>
+
+</view>
+

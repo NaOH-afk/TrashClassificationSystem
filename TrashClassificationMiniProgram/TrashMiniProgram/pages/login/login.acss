@@ -1,0 +1,81 @@
+@import '../../styles/auth-form.acss';
+
+.remember-row {
+  margin-bottom: 28rpx;
+  padding-left: 4rpx;
+}
+
+.remember-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.remember-text {
+  margin-left: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.env-section {
+  margin-bottom: 36rpx;
+}
+
+.env-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.env-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.env-help-btn {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #eef4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.env-help-icon {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1677ff;
+}
+
+.env-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.env-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 26rpx;
+  color: #444;
+}
+
+.env-tip {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #996600;
+  line-height: 1.6;
+  background: #fff8e6;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.env-tip text {
+  display: block;
+  margin-bottom: 8rpx;
+}

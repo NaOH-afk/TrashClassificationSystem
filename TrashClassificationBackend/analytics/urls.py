@@ -1,0 +1,75 @@
+from django.urls import path
+
+from analytics.views import (
+    ClassDistributionView,
+    ConfusionMatrixView,
+    CorrectionSummaryView,
+    ModelAccuracyView,
+    RecognitionTrendView,
+    TopClassesView,
+)
+from analytics.views_ai import (
+    AnalysisModelListView,
+    AnalysisModelSwitchView,
+    DashboardAIInsightsView,
+    ModelAIInsightsView,
+    OllamaStatusView,
+)
+
+urlpatterns = [
+    path(
+        "stats/class-distribution/",
+        ClassDistributionView.as_view(),
+        name="stats-class-distribution",
+    ),
+    path(
+        "stats/recognition-trend/",
+        RecognitionTrendView.as_view(),
+        name="stats-recognition-trend",
+    ),
+    path(
+        "stats/model-accuracy/",
+        ModelAccuracyView.as_view(),
+        name="stats-model-accuracy",
+    ),
+    path(
+        "stats/confusion-matrix/",
+        ConfusionMatrixView.as_view(),
+        name="stats-confusion-matrix",
+    ),
+    path(
+        "stats/top-classes/",
+        TopClassesView.as_view(),
+        name="stats-top-classes",
+    ),
+    path(
+        "stats/correction-summary/",
+        CorrectionSummaryView.as_view(),
+        name="stats-correction-summary",
+    ),
+    path(
+        "stats/ai-insights/",
+        DashboardAIInsightsView.as_view(),
+        name="stats-ai-insights",
+    ),
+    path(
+        "admin/ai/model-insights/",
+        ModelAIInsightsView.as_view(),
+        name="admin-ai-model-insights",
+    ),
+    path(
+        "admin/ai/status/",
+        OllamaStatusView.as_view(),
+        name="admin-ai-ollama-status",
+    ),
+    path(
+        "admin/ai/analysis-models/",
+        AnalysisModelListView.as_view(),
+        name="admin-ai-analysis-models",
+    ),
+    path(
+        "admin/ai/analysis-models/switch/",
+        AnalysisModelSwitchView.as_view(),
+        name="admin-ai-analysis-models-switch",
+    ),
+]

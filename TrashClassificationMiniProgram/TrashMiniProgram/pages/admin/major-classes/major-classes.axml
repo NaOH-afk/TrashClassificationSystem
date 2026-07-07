@@ -1,0 +1,99 @@
+<view class="page major-page">
+  <view class="toolbar">
+    <view class="toolbar-btns">
+      <view class="btn btn-primary" hover-class="btn--press" onTap="onShowAdd">新增四大类</view>
+      <view
+        class="btn btn-secondary {{refreshing ? 'btn--loading' : ''}}"
+        hover-class="btn--press"
+        onTap="onReload"
+      >
+        <view a:if="{{refreshing}}" class="btn-spinner"></view>
+        <text>{{refreshing ? '刷新中' : '刷新'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-header">
+    <text class="list-title">四大类列表</text>
+  </view>
+
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载中…</text>
+  </view>
+
+  <view a:elif="{{loadError}}" class="state-box state-card">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-text err">{{loadError}}</text>
+    <view class="btn btn-secondary btn-sm state-retry" hover-class="btn--press" onTap="onReload">重新加载</view>
+  </view>
+
+  <view a:elif="{{list.length === 0}}" class="state-box state-card">
+    <text class="state-emoji">📋</text>
+    <text class="state-text">暂无四大类，点击上方按钮新增</text>
+  </view>
+
+  <view a:else class="list-panel">
+    <view class="major-item" a:for="{{list}}" a:for-item="item" key="{{item.id}}">
+      <view class="major-item-head">
+        <text class="major-name">{{item.name}}</text>
+        <text class="major-tag major-tag--{{item.majorClassCode}}">{{item.name}}</text>
+      </view>
+      <view class="major-meta">ID {{item.id}} · code: {{item.code}}</view>
+      <view class="major-actions">
+        <view
+          class="action-btn action-btn--edit"
+          hover-class="action-btn--press"
+          data-id="{{item.id}}"
+          onTap="onEdit"
+        >
+          编辑
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view a:if="{{showForm}}" class="modal-mask" onTap="onCancelForm">
+    <view class="modal-panel" catchTap="onModalCatch">
+      <view class="modal-header">
+        <text class="modal-title">{{editId ? '编辑四大类' : '新增四大类'}}</text>
+        <text class="modal-close" onTap="onCancelForm">×</text>
+      </view>
+
+      <view class="form-row">
+        <text class="label">名称</text>
+        <input
+          value="{{form.name}}"
+          data-field="name"
+          onInput="onFormInput"
+          placeholder="请输入大类名称"
+        />
+      </view>
+
+      <view class="form-row">
+        <text class="label">编码 code</text>
+        <input
+          value="{{form.code}}"
+          data-field="code"
+          onInput="onFormInput"
+          placeholder="请输入英文编码，如 recyclable"
+          disabled="{{!!editId}}"
+        />
+        <text class="field-hint">{{editId ? '编码创建后不可修改' : '仅支持小写英文字母与下划线'}}</text>
+      </view>
+
+      <view class="form-actions">
+        <view
+          class="btn btn-primary btn-sm {{submitting ? 'btn--loading' : ''}}"
+          hover-class="btn--press"
+          onTap="onSubmit"
+        >
+          <view a:if="{{submitting}}" class="btn-spinner"></view>
+          <text>{{submitting ? '保存中…' : '保存'}}</text>
+        </view>
+        <view class="btn btn-secondary btn-sm" hover-class="btn--press" onTap="onCancelForm">取消</view>
+      </view>
+    </view>
+  </view>
+</view>

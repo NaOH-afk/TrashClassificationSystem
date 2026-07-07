@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="placeholder-card">
+    <text class="placeholder-tag">管理端 · 框架占位</text>
+    <view class="placeholder-title">{{title}}</view>
+    <view class="placeholder-desc">{{desc}}</view>
+    <view class="api-block" a:if="{{apis.length > 0}}">
+      <text class="api-label">将对接接口</text>
+      <text class="api-line" a:for="{{apis}}" key="*this">{{item}}</text>
+    </view>
+  </view>
+</view>

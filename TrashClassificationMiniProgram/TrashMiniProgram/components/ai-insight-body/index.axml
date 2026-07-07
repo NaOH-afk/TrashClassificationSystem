@@ -1,0 +1,61 @@
+<view class="ai-insight-body">
+  <view a:if="{{loading}}" class="ai-loading-box">
+    <view class="page-spinner"></view>
+    <text class="ai-loading-text">AI 正在分析，请稍候…</text>
+    <text class="ai-loading-hint">{{loadingHint}}</text>
+    <view class="ai-cancel-btn" catchTap="onCancelLoading">取消分析</view>
+  </view>
+
+  <view a:elif="{{error}}" class="ai-empty">{{error}}</view>
+
+  <block a:elif="{{view && view.hasContent}}">
+    <text a:if="{{view.modelUsed}}" class="ai-meta">分析模型：{{view.modelUsed}}</text>
+
+    <view class="ai-section" a:for="{{view.sections}}" a:for-item="sec" key="{{sec.title}}">
+      <view class="ai-section-head">
+        <text class="ai-section-title">{{sec.title}}</text>
+        <text class="ai-level {{sec.levelClass}}">{{sec.levelLabel}}</text>
+      </view>
+      <text a:if="{{sec.score}}" class="ai-score">评分 {{sec.score}}</text>
+      <text class="ai-summary">{{sec.summary}}</text>
+      <text class="ai-reason" a:for="{{sec.reasons}}" a:for-item="r" key="*this">· {{r}}</text>
+    </view>
+
+    <view a:for="{{view.listBlocks}}" a:for-item="block" key="{{block.key}}">
+      <text class="ai-block-title">{{block.title}}</text>
+      <text class="ai-bullet" a:for="{{block.lines}}" a:for-item="line" key="*this">{{line}}</text>
+      <view class="ai-item-row" a:for="{{block.items}}" a:for-item="item" key="{{item.key}}">
+        <text class="ai-item-title">{{item.category}}<text a:if="{{item.confidence}}">（置信 {{item.confidence}}）</text></text>
+        <text class="ai-item-detail">{{item.reason}}</text>
+      </view>
+    </view>
+
+    <view a:if="{{view.patterns.length}}" class="ai-section">
+      <text class="ai-block-title">规律与场景</text>
+      <view class="ai-item-row" a:for="{{view.patterns}}" a:for-item="p" key="{{p.key}}">
+        <text class="ai-item-title">{{p.title}}</text>
+        <text class="ai-item-detail">{{p.detail}}</text>
+      </view>
+    </view>
+
+    <view a:if="{{view.correlations.length}}" class="ai-section">
+      <text class="ai-block-title">指标关联</text>
+      <view class="ai-item-row" a:for="{{view.correlations}}" a:for-item="c" key="{{c.key}}">
+        <text a:if="{{c.metrics}}" class="ai-item-title">{{c.metrics}}</text>
+        <text class="ai-item-detail">{{c.detail}}</text>
+      </view>
+    </view>
+
+    <view a:if="{{view.conclusions.length}}" class="ai-section">
+      <text class="ai-block-title">总体结论</text>
+      <text class="ai-bullet" a:for="{{view.conclusions}}" a:for-item="c" key="*this">· {{c}}</text>
+    </view>
+
+    <view a:if="{{view.recommendations.length}}" class="ai-section">
+      <text class="ai-block-title">改进建议</text>
+      <text class="ai-bullet ai-bullet--rec" a:for="{{view.recommendations}}" a:for-item="r" key="*this">· {{r}}</text>
+    </view>
+  </block>
+
+  <view a:elif="{{showEmpty}}" class="ai-empty">分析完成，但未返回可展示内容</view>
+</view>

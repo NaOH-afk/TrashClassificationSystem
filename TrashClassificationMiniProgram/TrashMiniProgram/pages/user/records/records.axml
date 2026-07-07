@@ -1,0 +1,99 @@
+<view class="page page-tab records-page">
+  <view a:if="{{!loggedIn}}" class="state-box state-box--card">
+    <text class="state-emoji">📋</text>
+    <text class="state-text">登录后查看识别历史</text>
+    <view class="state-btn" onTap="onGoLogin">去登录</view>
+  </view>
+
+  <block a:else>
+    <view a:if="{{loading && list.length === 0}}" class="state-box">
+      <view class="page-spinner"></view>
+      <text class="state-text">加载中…</text>
+    </view>
+
+    <view a:elif="{{loadError && list.length === 0}}" class="state-box">
+      <text class="state-emoji">⚠️</text>
+      <text class="state-text">{{loadError}}</text>
+      <view class="state-btn" onTap="onRetry">重新加载</view>
+    </view>
+
+    <view a:elif="{{list.length === 0}}" class="state-box state-box--card">
+      <text class="state-emoji">🌱</text>
+      <text class="state-text">还没有识别记录</text>
+      <text class="state-sub">拍照或上传图片，开始你的第一次识别吧</text>
+      <view class="state-btn state-btn--primary" onTap="onGoRecognize">立即识别</view>
+    </view>
+
+    <block a:else>
+      <view class="records-toolbar">
+        <block a:if="{{selectMode}}">
+          <view class="toolbar-btn" hover-class="toolbar-btn--press" onTap="onSelectAll">全选</view>
+          <view
+            class="toolbar-btn toolbar-btn--danger {{bulkDeleting ? 'toolbar-btn--disabled' : ''}}"
+            hover-class="toolbar-btn--press"
+            onTap="onBulkDelete"
+          >删除({{selectedIds.length}})</view>
+          <view class="toolbar-btn" hover-class="toolbar-btn--press" onTap="onCancelSelect">取消</view>
+        </block>
+        <block a:else>
+          <view class="toolbar-btn" hover-class="toolbar-btn--press" onTap="onEnterSelectMode">选择</view>
+          <view
+            class="toolbar-btn toolbar-btn--danger {{bulkDeleting ? 'toolbar-btn--disabled' : ''}}"
+            hover-class="toolbar-btn--press"
+            onTap="onClearAll"
+          >清空全部</view>
+        </block>
+      </view>
+
+      <view
+        class="record-card {{selectMode && item.isSelected ? 'record-card--selected' : ''}}"
+        a:for="{{list}}"
+        key="id"
+        data-id="{{item.id}}"
+        hover-class="record-card--press"
+        onTap="onRecordTap"
+      >
+        <view
+          a:if="{{selectMode}}"
+          class="record-select {{item.isSelected ? 'record-select--on' : ''}}"
+          catchTap="onToggleSelect"
+          data-id="{{item.id}}"
+        ></view>
+        <view
+          a:else
+          class="record-delete {{deletingId === item.id ? 'record-delete--loading' : ''}}"
+          catchTap="onDeleteTap"
+          data-id="{{item.id}}"
+        >
+          <text class="delete-text">×</text>
+        </view>
+
+        <image
+          a:if="{{item.imageUrl}}"
+          class="record-thumb"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+        />
+        <view a:else class="record-thumb record-thumb--empty">
+          <text class="record-thumb-placeholder">📷</text>
+        </view>
+
+        <view class="record-body">
+          <view class="record-title">{{item.fineClassName || '未知类别'}}</view>
+          <view class="record-meta">
+            <text class="major-tag major-tag--{{item.majorClassCode}}">{{item.majorClassName}}</text>
+            <text a:if="{{item.confidence}}" class="record-conf">{{item.confidence}}</text>
+          </view>
+          <view class="record-time">{{item.timeRelative}}</view>
+        </view>
+      </view>
+
+      <view a:if="{{loadingMore}}" class="list-footer">
+        <view class="btn-spinner btn-spinner--sm"></view>
+        <text>加载更多…</text>
+      </view>
+      <view a:elif="{{!hasMore}}" class="list-footer list-footer--end">— 已加载全部 —</view>
+    </block>
+  </block>
+</view>
+<app-tab-bar selected="{{2}}" />

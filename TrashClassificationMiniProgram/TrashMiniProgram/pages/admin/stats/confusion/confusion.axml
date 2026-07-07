@@ -1,0 +1,71 @@
+<view class="page confusion-page">
+  <view a:if="{{loading}}" class="state-box">
+    <view class="page-spinner"></view>
+    <text class="state-text">加载混淆矩阵…</text>
+  </view>
+
+  <view a:elif="{{error}}" class="state-box state-card">
+    <text class="state-emoji">📊</text>
+    <text class="state-text">{{error}}</text>
+  </view>
+
+  <block a:else>
+    <view class="hint-card">
+      <text class="hint-text">颜色越深，预测次数越多；对角线为正确分类</text>
+    </view>
+
+    <view class="matrix-card">
+      <view class="matrix-card-head">
+        <text class="matrix-card-title">混淆矩阵</text>
+        <view
+          class="diag-toggle {{highlightDiag ? 'diag-toggle--on' : ''}}"
+          hover-class="diag-toggle--press"
+          onTap="onToggleDiag"
+        >
+          {{highlightDiag ? '✓ 已高亮正确分类' : '高亮正确分类'}}
+        </view>
+      </view>
+
+      <scroll-view class="matrix-scroll" scroll-x="true">
+        <view class="matrix-table">
+          <view class="matrix-row matrix-row--head">
+            <view class="cell cell--corner">
+              <text class="corner-label">真实 ↓ 预测 →</text>
+            </view>
+            <view class="cell cell--head" a:for="{{colLabels}}" a:for-item="col" key="{{col.code}}">
+              <text class="head-text">{{col.displayLabel}}</text>
+            </view>
+          </view>
+
+          <view class="matrix-row" a:for="{{rows}}" a:for-item="row" key="{{row.rowCode}}">
+            <view class="cell cell--row-head">
+              <text class="head-text head-text--row">{{row.rowLabel}}</text>
+            </view>
+            <view
+              class="cell cell--data {{cell.isDiag && highlightDiag ? 'cell--diag cell--diag-strong' : ''}} {{cell.isDiag && !highlightDiag ? 'cell--diag' : ''}}"
+              a:for="{{row.cells}}"
+              a:for-item="cell"
+              key="{{cell.colCode}}"
+              style="background: {{cell.bgColor}}"
+              data-detail="{{cell.tapDetail}}"
+              hover-class="cell--press"
+              onTap="onCellTap"
+            >
+              <text class="cell-val">{{cell.val}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="legend">
+        <text class="legend-label">↓ 预测次数少</text>
+        <view class="legend-bar"></view>
+        <text class="legend-label">↑ 预测次数多</text>
+      </view>
+
+      <view a:if="{{footerText}}" class="matrix-footer">
+        <text class="footer-text">{{footerText}}</text>
+      </view>
+    </view>
+  </block>
+</view>
